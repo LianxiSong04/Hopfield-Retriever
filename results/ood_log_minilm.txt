@@ -1,0 +1,82 @@
+scifact: 5183 docs, 300 queries used
+nfcorpus: 3633 docs, 323 queries used
+arguana: 8674 docs, 500 queries used
+fiqa: 57638 docs, 500 queries used
+scidocs: 25657 docs, 500 queries used
+trec-covid: 171332 docs, 50 queries used
+scifact   beta=1     AUROC  max_sim=0.962 -E(q)=0.950 -E(s*)=0.194 -drift=0.945 -entropy=0.467 max_sim_state=0.424
+scifact   beta=2     AUROC  max_sim=0.962 -E(q)=0.952 -E(s*)=0.502 -drift=0.941 -entropy=0.565 max_sim_state=0.422
+scifact   beta=4     AUROC  max_sim=0.962 -E(q)=0.956 -E(s*)=0.494 -drift=0.932 -entropy=0.540 max_sim_state=0.476
+scifact   beta=8     AUROC  max_sim=0.962 -E(q)=0.964 -E(s*)=0.490 -drift=0.919 -entropy=0.580 max_sim_state=0.574
+scifact   beta=12    AUROC  max_sim=0.962 -E(q)=0.972 -E(s*)=0.416 -drift=0.928 -entropy=0.496 max_sim_state=0.485
+scifact   beta=16    AUROC  max_sim=0.962 -E(q)=0.975 -E(s*)=0.299 -drift=0.928 -entropy=0.623 max_sim_state=0.534
+scifact   beta=24    AUROC  max_sim=0.962 -E(q)=0.973 -E(s*)=0.422 -drift=0.938 -entropy=0.578 max_sim_state=0.582
+scifact   beta=32    AUROC  max_sim=0.962 -E(q)=0.968 -E(s*)=0.563 -drift=0.958 -entropy=0.427 max_sim_state=0.548
+scifact   beta=64    AUROC  max_sim=0.962 -E(q)=0.963 -E(s*)=0.533 -drift=0.962 -entropy=0.322 max_sim_state=0.551
+scifact   beta=128   AUROC  max_sim=0.962 -E(q)=0.962 -E(s*)=0.513 -drift=0.962 -entropy=0.314 max_sim_state=0.553
+scifact   beta=256   AUROC  max_sim=0.962 -E(q)=0.962 -E(s*)=0.511 -drift=0.962 -entropy=0.327 max_sim_state=0.553
+nfcorpus  beta=1     AUROC  max_sim=0.850 -E(q)=0.809 -E(s*)=0.508 -drift=0.807 -entropy=0.504 max_sim_state=0.507
+nfcorpus  beta=2     AUROC  max_sim=0.850 -E(q)=0.810 -E(s*)=0.516 -drift=0.807 -entropy=0.505 max_sim_state=0.552
+nfcorpus  beta=4     AUROC  max_sim=0.850 -E(q)=0.813 -E(s*)=0.536 -drift=0.804 -entropy=0.513 max_sim_state=0.511
+nfcorpus  beta=8     AUROC  max_sim=0.850 -E(q)=0.818 -E(s*)=0.512 -drift=0.797 -entropy=0.509 max_sim_state=0.449
+nfcorpus  beta=12    AUROC  max_sim=0.850 -E(q)=0.825 -E(s*)=0.326 -drift=0.794 -entropy=0.419 max_sim_state=0.409
+nfcorpus  beta=16    AUROC  max_sim=0.850 -E(q)=0.832 -E(s*)=0.360 -drift=0.794 -entropy=0.436 max_sim_state=0.436
+nfcorpus  beta=24    AUROC  max_sim=0.850 -E(q)=0.845 -E(s*)=0.319 -drift=0.830 -entropy=0.718 max_sim_state=0.717
+nfcorpus  beta=32    AUROC  max_sim=0.850 -E(q)=0.850 -E(s*)=0.443 -drift=0.842 -entropy=0.563 max_sim_state=0.604
+nfcorpus  beta=64    AUROC  max_sim=0.850 -E(q)=0.851 -E(s*)=0.534 -drift=0.850 -entropy=0.339 max_sim_state=0.514
+nfcorpus  beta=128   AUROC  max_sim=0.850 -E(q)=0.850 -E(s*)=0.494 -drift=0.850 -entropy=0.318 max_sim_state=0.518
+nfcorpus  beta=256   AUROC  max_sim=0.850 -E(q)=0.850 -E(s*)=0.488 -drift=0.850 -entropy=0.317 max_sim_state=0.523
+arguana   beta=1     AUROC  max_sim=1.000 -E(q)=0.985 -E(s*)=0.567 -drift=0.984 -entropy=0.410 max_sim_state=0.466
+arguana   beta=2     AUROC  max_sim=1.000 -E(q)=0.986 -E(s*)=0.593 -drift=0.984 -entropy=0.585 max_sim_state=0.657
+arguana   beta=4     AUROC  max_sim=1.000 -E(q)=0.988 -E(s*)=0.497 -drift=0.983 -entropy=0.629 max_sim_state=0.532
+arguana   beta=8     AUROC  max_sim=1.000 -E(q)=0.995 -E(s*)=0.500 -drift=0.979 -entropy=0.466 max_sim_state=0.517
+arguana   beta=12    AUROC  max_sim=1.000 -E(q)=1.000 -E(s*)=0.185 -drift=0.988 -entropy=0.628 max_sim_state=0.654
+arguana   beta=16    AUROC  max_sim=1.000 -E(q)=1.000 -E(s*)=0.156 -drift=0.998 -entropy=0.891 max_sim_state=0.828
+arguana   beta=24    AUROC  max_sim=1.000 -E(q)=1.000 -E(s*)=0.400 -drift=1.000 -entropy=0.622 max_sim_state=0.579
+arguana   beta=32    AUROC  max_sim=1.000 -E(q)=1.000 -E(s*)=0.595 -drift=1.000 -entropy=0.403 max_sim_state=0.391
+arguana   beta=64    AUROC  max_sim=1.000 -E(q)=1.000 -E(s*)=0.650 -drift=1.000 -entropy=0.267 max_sim_state=0.456
+arguana   beta=128   AUROC  max_sim=1.000 -E(q)=1.000 -E(s*)=0.493 -drift=1.000 -entropy=0.258 max_sim_state=0.507
+arguana   beta=256   AUROC  max_sim=1.000 -E(q)=1.000 -E(s*)=0.491 -drift=1.000 -entropy=0.255 max_sim_state=0.506
+fiqa      beta=1     AUROC  max_sim=0.952 -E(q)=0.915 -E(s*)=0.574 -drift=0.912 -entropy=0.465 max_sim_state=0.232
+fiqa      beta=2     AUROC  max_sim=0.952 -E(q)=0.919 -E(s*)=0.533 -drift=0.910 -entropy=0.491 max_sim_state=0.216
+fiqa      beta=4     AUROC  max_sim=0.952 -E(q)=0.926 -E(s*)=0.517 -drift=0.907 -entropy=0.598 max_sim_state=0.246
+fiqa      beta=8     AUROC  max_sim=0.952 -E(q)=0.938 -E(s*)=0.819 -drift=0.910 -entropy=0.819 max_sim_state=0.819
+fiqa      beta=12    AUROC  max_sim=0.952 -E(q)=0.950 -E(s*)=0.685 -drift=0.864 -entropy=0.424 max_sim_state=0.374
+fiqa      beta=16    AUROC  max_sim=0.952 -E(q)=0.959 -E(s*)=0.642 -drift=0.822 -entropy=0.738 max_sim_state=0.755
+fiqa      beta=24    AUROC  max_sim=0.952 -E(q)=0.964 -E(s*)=0.478 -drift=0.878 -entropy=0.545 max_sim_state=0.539
+fiqa      beta=32    AUROC  max_sim=0.952 -E(q)=0.961 -E(s*)=0.669 -drift=0.933 -entropy=0.328 max_sim_state=0.457
+fiqa      beta=64    AUROC  max_sim=0.952 -E(q)=0.955 -E(s*)=0.506 -drift=0.952 -entropy=0.236 max_sim_state=0.520
+fiqa      beta=128   AUROC  max_sim=0.952 -E(q)=0.953 -E(s*)=0.511 -drift=0.952 -entropy=0.235 max_sim_state=0.512
+fiqa      beta=256   AUROC  max_sim=0.952 -E(q)=0.953 -E(s*)=0.515 -drift=0.952 -entropy=0.243 max_sim_state=0.510
+scidocs   beta=1     AUROC  max_sim=0.956 -E(q)=0.914 -E(s*)=0.501 -drift=0.901 -entropy=0.435 max_sim_state=0.512
+scidocs   beta=2     AUROC  max_sim=0.956 -E(q)=0.921 -E(s*)=0.499 -drift=0.893 -entropy=0.529 max_sim_state=0.731
+scidocs   beta=4     AUROC  max_sim=0.956 -E(q)=0.935 -E(s*)=0.477 -drift=0.875 -entropy=0.569 max_sim_state=0.660
+scidocs   beta=8     AUROC  max_sim=0.956 -E(q)=0.968 -E(s*)=0.501 -drift=0.828 -entropy=0.577 max_sim_state=0.577
+scidocs   beta=12    AUROC  max_sim=0.956 -E(q)=0.986 -E(s*)=0.384 -drift=0.895 -entropy=0.648 max_sim_state=0.307
+scidocs   beta=16    AUROC  max_sim=0.956 -E(q)=0.989 -E(s*)=0.391 -drift=0.910 -entropy=0.649 max_sim_state=0.613
+scidocs   beta=24    AUROC  max_sim=0.956 -E(q)=0.981 -E(s*)=0.726 -drift=0.888 -entropy=0.294 max_sim_state=0.307
+scidocs   beta=32    AUROC  max_sim=0.956 -E(q)=0.972 -E(s*)=0.814 -drift=0.943 -entropy=0.181 max_sim_state=0.354
+scidocs   beta=64    AUROC  max_sim=0.956 -E(q)=0.960 -E(s*)=0.533 -drift=0.956 -entropy=0.168 max_sim_state=0.489
+scidocs   beta=128   AUROC  max_sim=0.956 -E(q)=0.957 -E(s*)=0.511 -drift=0.956 -entropy=0.171 max_sim_state=0.521
+scidocs   beta=256   AUROC  max_sim=0.956 -E(q)=0.957 -E(s*)=0.513 -drift=0.956 -entropy=0.180 max_sim_state=0.520
+trec-covid beta=1     AUROC  max_sim=0.995 -E(q)=0.999 -E(s*)=0.486 -drift=0.999 -entropy=0.557 max_sim_state=0.403
+trec-covid beta=2     AUROC  max_sim=0.995 -E(q)=0.999 -E(s*)=0.276 -drift=0.999 -entropy=0.547 max_sim_state=0.427
+trec-covid beta=4     AUROC  max_sim=0.995 -E(q)=0.999 -E(s*)=0.492 -drift=0.999 -entropy=0.626 max_sim_state=0.345
+trec-covid beta=8     AUROC  max_sim=0.995 -E(q)=0.999 -E(s*)=0.483 -drift=0.999 -entropy=0.443 max_sim_state=0.369
+trec-covid beta=12    AUROC  max_sim=0.995 -E(q)=0.999 -E(s*)=0.507 -drift=0.999 -entropy=0.513 max_sim_state=0.500
+trec-covid beta=16    AUROC  max_sim=0.995 -E(q)=1.000 -E(s*)=0.501 -drift=0.997 -entropy=0.484 max_sim_state=0.499
+trec-covid beta=24    AUROC  max_sim=0.995 -E(q)=0.999 -E(s*)=0.573 -drift=0.856 -entropy=0.400 max_sim_state=0.459
+trec-covid beta=32    AUROC  max_sim=0.995 -E(q)=0.998 -E(s*)=0.804 -drift=0.833 -entropy=0.181 max_sim_state=0.183
+trec-covid beta=64    AUROC  max_sim=0.995 -E(q)=0.996 -E(s*)=0.887 -drift=0.986 -entropy=0.069 max_sim_state=0.164
+trec-covid beta=128   AUROC  max_sim=0.995 -E(q)=0.995 -E(s*)=0.710 -drift=0.995 -entropy=0.086 max_sim_state=0.287
+trec-covid beta=256   AUROC  max_sim=0.995 -E(q)=0.995 -E(s*)=0.565 -drift=0.995 -entropy=0.094 max_sim_state=0.348
+
+=== Pooled AUROC (in-domain vs all other datasets), best beta per signal [sentence-transformers/all-MiniLM-L6-v2] ===
+signal      max_sim_query  max_sim_state  neg_drift  neg_energy_query  neg_energy_state  neg_entropy  neg_iterations
+target                                                                                                              
+arguana             1.000          0.828      1.000             1.000             0.650        0.891           0.958
+fiqa                0.952          0.819      0.952             0.964             0.819        0.819           0.606
+nfcorpus            0.850          0.717      0.850             0.851             0.536        0.718           0.692
+scidocs             0.956          0.731      0.956             0.989             0.814        0.649           0.603
+scifact             0.962          0.582      0.962             0.975             0.563        0.623           0.742
+trec-covid          0.995          0.500      0.999             1.000             0.887        0.626           0.538

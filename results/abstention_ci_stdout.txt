@@ -1,0 +1,54 @@
+
+# Abstention: bootstrap CIs of AUROC(signal) - AUROC(max cosine), cross-dataset, pooled OOD
+
+| model | target | signal | beta | AUROC max cosine | AUROC signal | difference | 95% CI |
+|---|---|---|---|---|---|---|---|
+| bge-base-en-v1.5 | arguana | neg_energy_query | 24 | 1.000 | 1.000 | +0.000 | [+0.000, +0.000] |
+| bge-base-en-v1.5 | arguana | neg_energy_state | 64 | 1.000 | 0.539 | -0.461 | [-0.488, -0.434] |
+| bge-base-en-v1.5 | arguana | neg_drift | 32 | 1.000 | 1.000 | +0.000 | [+0.000, +0.000] |
+| bge-base-en-v1.5 | arguana | neg_entropy | 32 | 1.000 | 0.995 | -0.005 | [-0.011, -0.002] |
+| bge-base-en-v1.5 | fiqa | neg_energy_query | 128 | 0.929 | 0.930 | +0.001 | [+0.000, +0.002] |
+| bge-base-en-v1.5 | fiqa | neg_energy_state | 64 | 0.929 | 0.628 | -0.301 | [-0.331, -0.271] |
+| bge-base-en-v1.5 | fiqa | neg_drift | 256 | 0.929 | 0.929 | +0.000 | [-0.000, +0.000] |
+| bge-base-en-v1.5 | fiqa | neg_entropy | 12 | 0.929 | 0.849 | -0.080 | [-0.104, -0.058] |
+| bge-base-en-v1.5 | nfcorpus | neg_energy_query | 128 | 0.875 | 0.876 | +0.001 | [-0.000, +0.003] |
+| bge-base-en-v1.5 | nfcorpus | neg_energy_state | 64 | 0.875 | 0.739 | -0.136 | [-0.173, -0.102] |
+| bge-base-en-v1.5 | nfcorpus | neg_drift | 256 | 0.875 | 0.875 | -0.000 | [-0.001, +0.000] |
+| bge-base-en-v1.5 | nfcorpus | neg_entropy | 64 | 0.875 | 0.672 | -0.203 | [-0.237, -0.171] |
+| bge-base-en-v1.5 | scidocs | neg_energy_query | 32 | 0.985 | 0.992 | +0.007 | [+0.004, +0.011] |
+| bge-base-en-v1.5 | scidocs | neg_energy_state | 64 | 0.985 | 0.745 | -0.240 | [-0.262, -0.217] |
+| bge-base-en-v1.5 | scidocs | neg_drift | 256 | 0.985 | 0.985 | -0.000 | [-0.000, +0.000] |
+| bge-base-en-v1.5 | scidocs | neg_entropy | 16 | 0.985 | 0.719 | -0.266 | [-0.298, -0.235] |
+| bge-base-en-v1.5 | scifact | neg_energy_query | 64 | 0.945 | 0.946 | +0.001 | [-0.002, +0.003] |
+| bge-base-en-v1.5 | scifact | neg_energy_state | 128 | 0.945 | 0.515 | -0.430 | [-0.468, -0.396] |
+| bge-base-en-v1.5 | scifact | neg_drift | 256 | 0.945 | 0.945 | +0.000 | [+0.000, +0.000] |
+| bge-base-en-v1.5 | scifact | neg_entropy | 32 | 0.945 | 0.647 | -0.298 | [-0.339, -0.257] |
+| bge-base-en-v1.5 | trec-covid | neg_energy_query | 24 | 0.975 | 0.996 | +0.021 | [+0.010, +0.036] |
+| bge-base-en-v1.5 | trec-covid | neg_energy_state | 128 | 0.975 | 0.776 | -0.200 | [-0.282, -0.123] |
+| bge-base-en-v1.5 | trec-covid | neg_drift | 24 | 0.975 | 0.997 | +0.022 | [+0.010, +0.039] |
+| bge-base-en-v1.5 | trec-covid | neg_entropy | 12 | 0.975 | 0.853 | -0.123 | [-0.193, -0.059] |
+| all-MiniLM-L6-v2 | arguana | neg_energy_query | 32 | 1.000 | 1.000 | +0.000 | [+0.000, +0.000] |
+| all-MiniLM-L6-v2 | arguana | neg_energy_state | 64 | 1.000 | 0.650 | -0.350 | [-0.377, -0.323] |
+| all-MiniLM-L6-v2 | arguana | neg_drift | 64 | 1.000 | 1.000 | +0.000 | [+0.000, +0.000] |
+| all-MiniLM-L6-v2 | arguana | neg_entropy | 16 | 1.000 | 0.891 | -0.109 | [-0.128, -0.092] |
+| all-MiniLM-L6-v2 | fiqa | neg_energy_query | 24 | 0.952 | 0.964 | +0.012 | [+0.007, +0.016] |
+| all-MiniLM-L6-v2 | fiqa | neg_energy_state | 8 | 0.952 | 0.819 | -0.133 | [-0.158, -0.109] |
+| all-MiniLM-L6-v2 | fiqa | neg_drift | 256 | 0.952 | 0.952 | +0.000 | [+0.000, +0.000] |
+| all-MiniLM-L6-v2 | fiqa | neg_entropy | 8 | 0.952 | 0.819 | -0.133 | [-0.158, -0.109] |
+| all-MiniLM-L6-v2 | nfcorpus | neg_energy_query | 64 | 0.850 | 0.851 | +0.002 | [-0.000, +0.003] |
+| all-MiniLM-L6-v2 | nfcorpus | neg_energy_state | 4 | 0.850 | 0.536 | -0.314 | [-0.347, -0.281] |
+| all-MiniLM-L6-v2 | nfcorpus | neg_drift | 64 | 0.850 | 0.850 | +0.001 | [+0.000, +0.001] |
+| all-MiniLM-L6-v2 | nfcorpus | neg_entropy | 24 | 0.850 | 0.718 | -0.132 | [-0.159, -0.107] |
+| all-MiniLM-L6-v2 | scidocs | neg_energy_query | 16 | 0.956 | 0.989 | +0.032 | [+0.026, +0.040] |
+| all-MiniLM-L6-v2 | scidocs | neg_energy_state | 32 | 0.956 | 0.814 | -0.143 | [-0.162, -0.124] |
+| all-MiniLM-L6-v2 | scidocs | neg_drift | 256 | 0.956 | 0.956 | +0.000 | [+0.000, +0.000] |
+| all-MiniLM-L6-v2 | scidocs | neg_entropy | 16 | 0.956 | 0.649 | -0.307 | [-0.336, -0.281] |
+| all-MiniLM-L6-v2 | scifact | neg_energy_query | 16 | 0.962 | 0.975 | +0.013 | [+0.004, +0.021] |
+| all-MiniLM-L6-v2 | scifact | neg_energy_state | 32 | 0.962 | 0.563 | -0.399 | [-0.429, -0.369] |
+| all-MiniLM-L6-v2 | scifact | neg_drift | 64 | 0.962 | 0.962 | +0.000 | [-0.000, +0.000] |
+| all-MiniLM-L6-v2 | scifact | neg_entropy | 16 | 0.962 | 0.623 | -0.339 | [-0.380, -0.297] |
+| all-MiniLM-L6-v2 | trec-covid | neg_energy_query | 16 | 0.995 | 1.000 | +0.005 | [+0.002, +0.007] |
+| all-MiniLM-L6-v2 | trec-covid | neg_energy_state | 64 | 0.995 | 0.887 | -0.107 | [-0.154, -0.069] |
+| all-MiniLM-L6-v2 | trec-covid | neg_drift | 12 | 0.995 | 0.999 | +0.004 | [+0.002, +0.007] |
+| all-MiniLM-L6-v2 | trec-covid | neg_entropy | 4 | 0.995 | 0.626 | -0.369 | [-0.429, -0.312] |
+

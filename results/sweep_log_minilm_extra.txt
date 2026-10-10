@@ -1,0 +1,90 @@
+
+=== scidocs: 25657 docs, 1000 test queries [sentence-transformers/all-MiniLM-L6-v2] ===
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 103/103 [00:00<00:00, 11444.36it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+embeddings ready: docs (25657, 384), queries (1000, 384) (43s)
+bm25            ndcg@10=0.1578 recall@100=0.3646
+dense           ndcg@10=0.2164 recall@100=0.5101
+rocchio (best)  ndcg@10=0.2206 at depth,weight=(1, 0.25)
+mhn beta=1     iters=  6.8 ndcg@10 by alpha: 0:0.004 0.2:0.007 0.4:0.060 0.5:0.130 0.6:0.182 0.8:0.212 1:0.216
+mhn beta=2     iters=  9.1 ndcg@10 by alpha: 0:0.004 0.2:0.006 0.4:0.053 0.5:0.119 0.6:0.177 0.8:0.212 1:0.216
+mhn beta=4     iters= 15.4 ndcg@10 by alpha: 0:0.004 0.2:0.006 0.4:0.039 0.5:0.098 0.6:0.168 0.8:0.211 1:0.216
+mhn beta=8     iters= 29.8 ndcg@10 by alpha: 0:0.001 0.2:0.003 0.4:0.017 0.5:0.052 0.6:0.143 0.8:0.208 1:0.216
+mhn beta=12    iters= 27.2 ndcg@10 by alpha: 0:0.008 0.2:0.013 0.4:0.033 0.5:0.070 0.6:0.136 0.8:0.206 1:0.216
+mhn beta=16    iters= 27.3 ndcg@10 by alpha: 0:0.078 0.2:0.084 0.4:0.099 0.5:0.118 0.6:0.153 0.8:0.203 1:0.216
+mhn beta=24    iters= 12.1 ndcg@10 by alpha: 0:0.184 0.2:0.189 0.4:0.195 0.5:0.200 0.6:0.204 0.8:0.213 1:0.216
+mhn beta=32    iters=  6.1 ndcg@10 by alpha: 0:0.200 0.2:0.205 0.4:0.210 0.5:0.214 0.6:0.217 0.8:0.219 1:0.216
+mhn beta=64    iters=  3.6 ndcg@10 by alpha: 0:0.203 0.2:0.210 0.4:0.216 0.5:0.219 0.6:0.222 0.8:0.222 1:0.216
+mhn (best)      ndcg@10=0.2223 at beta,alpha=(64, 0.8)
+scidocs done in 338s
+
+=== trec-covid: 171332 docs, 50 test queries [sentence-transformers/all-MiniLM-L6-v2] ===
+embeddings ready: docs (171332, 384), queries (50, 384) (255s)
+bm25            ndcg@10=0.6213 recall@100=0.1121
+dense           ndcg@10=0.4721 recall@100=0.0855
+rocchio (best)  ndcg@10=0.4840 at depth,weight=(1, 0.5)
+mhn beta=1     iters=  5.9 ndcg@10 by alpha: 0:0.011 0.2:0.032 0.4:0.223 0.5:0.367 0.6:0.457 0.8:0.470 1:0.472
+mhn beta=2     iters=  7.8 ndcg@10 by alpha: 0:0.012 0.2:0.024 0.4:0.210 0.5:0.353 0.6:0.454 0.8:0.470 1:0.472
+mhn beta=4     iters= 11.3 ndcg@10 by alpha: 0:0.012 0.2:0.019 0.4:0.181 0.5:0.350 0.6:0.450 0.8:0.468 1:0.472
+mhn beta=8     iters= 19.1 ndcg@10 by alpha: 0:0.011 0.2:0.020 0.4:0.142 0.5:0.340 0.6:0.439 0.8:0.471 1:0.472
+mhn beta=12    iters= 28.1 ndcg@10 by alpha: 0:0.010 0.2:0.019 0.4:0.131 0.5:0.347 0.6:0.448 0.8:0.473 1:0.472
+mhn beta=16    iters= 27.7 ndcg@10 by alpha: 0:0.014 0.2:0.015 0.4:0.120 0.5:0.333 0.6:0.474 0.8:0.478 1:0.472
+mhn beta=24    iters= 27.5 ndcg@10 by alpha: 0:0.059 0.2:0.058 0.4:0.137 0.5:0.297 0.6:0.480 0.8:0.479 1:0.472
+mhn beta=32    iters= 25.0 ndcg@10 by alpha: 0:0.204 0.2:0.210 0.4:0.232 0.5:0.311 0.6:0.428 0.8:0.464 1:0.472
+mhn beta=64    iters= 10.6 ndcg@10 by alpha: 0:0.439 0.2:0.453 0.4:0.455 0.5:0.463 0.6:0.466 0.8:0.472 1:0.472
+mhn (best)      ndcg@10=0.4796 at beta,alpha=(24, 0.6)
+trec-covid done in 441s
+
+=== Best nDCG@10 per method (all datasets in summary file) ===
+   dataset                                  model      method  beta  alpha  prf_depth  prf_weight  ndcg@10  recall@10  recall@100   mrr@10
+   arguana                  BAAI/bge-base-en-v1.5        bm25   NaN    NaN        NaN         NaN 0.494825   0.782361    0.965861 0.405349
+   arguana                  BAAI/bge-base-en-v1.5       dense   NaN    NaN        NaN         NaN 0.639205   0.891892    0.992888 0.559461
+   arguana                  BAAI/bge-base-en-v1.5         mhn  64.0    0.0        NaN         NaN 0.702561   0.946657    0.995733 0.624892
+   arguana                  BAAI/bge-base-en-v1.5 mhn_onestep  64.0    0.2        NaN         NaN 0.703014   0.943101    0.995733 0.626605
+   arguana                  BAAI/bge-base-en-v1.5     rocchio   NaN    NaN        1.0        2.00 0.697750   0.940967    0.995733 0.620114
+   arguana sentence-transformers/all-MiniLM-L6-v2        bm25   NaN    NaN        NaN         NaN 0.494825   0.782361    0.965861 0.405349
+   arguana sentence-transformers/all-MiniLM-L6-v2       dense   NaN    NaN        NaN         NaN 0.502312   0.790185    0.977240 0.412743
+   arguana sentence-transformers/all-MiniLM-L6-v2         mhn  64.0    0.0        NaN         NaN 0.595610   0.894026    0.995021 0.502232
+   arguana sentence-transformers/all-MiniLM-L6-v2 mhn_onestep  64.0    0.0        NaN         NaN 0.595522   0.891892    0.995021 0.502774
+   arguana sentence-transformers/all-MiniLM-L6-v2     rocchio   NaN    NaN        1.0        2.00 0.584793   0.880512    0.992176 0.492356
+      fiqa sentence-transformers/all-MiniLM-L6-v2        bm25   NaN    NaN        NaN         NaN 0.251390   0.317794    0.559333 0.307500
+      fiqa sentence-transformers/all-MiniLM-L6-v2       dense   NaN    NaN        NaN         NaN 0.368671   0.441306    0.706057 0.445122
+      fiqa sentence-transformers/all-MiniLM-L6-v2         mhn  64.0    1.0        NaN         NaN 0.368671   0.441306    0.706057 0.445122
+      fiqa sentence-transformers/all-MiniLM-L6-v2 mhn_onestep  64.0    1.0        NaN         NaN 0.368671   0.441306    0.706057 0.445122
+      fiqa sentence-transformers/all-MiniLM-L6-v2     rocchio   NaN    NaN        3.0        0.25 0.366283   0.435183    0.718261 0.440963
+  nfcorpus                  BAAI/bge-base-en-v1.5        bm25   NaN    NaN        NaN         NaN 0.321642   0.147310    0.250561 0.525329
+  nfcorpus                  BAAI/bge-base-en-v1.5       dense   NaN    NaN        NaN         NaN 0.373704   0.178382    0.336722 0.563092
+  nfcorpus                  BAAI/bge-base-en-v1.5         mhn  32.0    1.0        NaN         NaN 0.373704   0.178382    0.336722 0.563092
+  nfcorpus                  BAAI/bge-base-en-v1.5 mhn_onestep  64.0    0.6        NaN         NaN 0.377647   0.183919    0.339046 0.564608
+  nfcorpus                  BAAI/bge-base-en-v1.5     rocchio   NaN    NaN        3.0        0.50 0.383261   0.185840    0.341210 0.571195
+  nfcorpus sentence-transformers/all-MiniLM-L6-v2        bm25   NaN    NaN        NaN         NaN 0.321642   0.147310    0.250561 0.525329
+  nfcorpus sentence-transformers/all-MiniLM-L6-v2       dense   NaN    NaN        NaN         NaN 0.315991   0.154988    0.311450 0.504558
+  nfcorpus sentence-transformers/all-MiniLM-L6-v2         mhn  64.0    0.6        NaN         NaN 0.332706   0.160084    0.326831 0.499609
+  nfcorpus sentence-transformers/all-MiniLM-L6-v2 mhn_onestep  64.0    0.6        NaN         NaN 0.334161   0.166167    0.333384 0.501735
+  nfcorpus sentence-transformers/all-MiniLM-L6-v2     rocchio   NaN    NaN        1.0        0.50 0.334322   0.162521    0.327150 0.500006
+   scidocs sentence-transformers/all-MiniLM-L6-v2        bm25   NaN    NaN        NaN         NaN 0.157766   0.165283    0.364583 0.274369
+   scidocs sentence-transformers/all-MiniLM-L6-v2       dense   NaN    NaN        NaN         NaN 0.216406   0.230867    0.510117 0.359420
+   scidocs sentence-transformers/all-MiniLM-L6-v2         mhn  64.0    0.8        NaN         NaN 0.222265   0.236917    0.514717 0.360828
+   scidocs sentence-transformers/all-MiniLM-L6-v2 mhn_onestep  64.0    0.6        NaN         NaN 0.222873   0.238017    0.516017 0.358673
+   scidocs sentence-transformers/all-MiniLM-L6-v2     rocchio   NaN    NaN        1.0        0.25 0.220610   0.236067    0.513317 0.357275
+   scifact                  BAAI/bge-base-en-v1.5        bm25   NaN    NaN        NaN         NaN 0.686300   0.818667    0.912667 0.649229
+   scifact                  BAAI/bge-base-en-v1.5       dense   NaN    NaN        NaN         NaN 0.740391   0.874222    0.966667 0.703386
+   scifact                  BAAI/bge-base-en-v1.5         mhn  64.0    0.8        NaN         NaN 0.743281   0.878222    0.963333 0.705984
+   scifact                  BAAI/bge-base-en-v1.5 mhn_onestep  64.0    0.8        NaN         NaN 0.743424   0.878222    0.963333 0.706089
+   scifact                  BAAI/bge-base-en-v1.5     rocchio   NaN    NaN        1.0        0.25 0.744763   0.877556    0.966667 0.707304
+   scifact sentence-transformers/all-MiniLM-L6-v2        bm25   NaN    NaN        NaN         NaN 0.686300   0.818667    0.912667 0.649229
+   scifact sentence-transformers/all-MiniLM-L6-v2       dense   NaN    NaN        NaN         NaN 0.645082   0.783333    0.925000 0.604725
+   scifact sentence-transformers/all-MiniLM-L6-v2         mhn   1.0    0.8        NaN         NaN 0.646591   0.791111    0.913333 0.605136
+   scifact sentence-transformers/all-MiniLM-L6-v2 mhn_onestep   2.0    0.8        NaN         NaN 0.647368   0.788889    0.910000 0.606802
+   scifact sentence-transformers/all-MiniLM-L6-v2     rocchio   NaN    NaN        3.0        0.25 0.641709   0.789556    0.931667 0.596554
+trec-covid sentence-transformers/all-MiniLM-L6-v2        bm25   NaN    NaN        NaN         NaN 0.621333   0.016548    0.112143 0.875556
+trec-covid sentence-transformers/all-MiniLM-L6-v2       dense   NaN    NaN        NaN         NaN 0.472140   0.012836    0.085517 0.724381
+trec-covid sentence-transformers/all-MiniLM-L6-v2         mhn  24.0    0.6        NaN         NaN 0.479576   0.011774    0.064351 0.742302
+trec-covid sentence-transformers/all-MiniLM-L6-v2 mhn_onestep  12.0    1.0        NaN         NaN 0.472140   0.012836    0.085517 0.724381
+trec-covid sentence-transformers/all-MiniLM-L6-v2     rocchio   NaN    NaN        1.0        0.50 0.483967   0.013343    0.086614 0.720635

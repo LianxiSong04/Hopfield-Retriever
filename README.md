@@ -170,23 +170,54 @@ What the sweep shows:
 
 ### Energy as an abstention signal
 
-AUROC for separating a corpus's own test queries from the test queries of the other three
-datasets, pooled, best beta per signal. Max cosine to the query is the standard
-dense-retrieval signal and does not depend on beta. Full table in `results/ood_auroc.csv`.
+AUROC for separating a corpus's own test queries from the test queries of the other five
+datasets, pooled. Max cosine to the query is the standard dense-retrieval signal and does
+not depend on beta. The difference column is AUROC(-energy of the query) minus AUROC(max
+cosine) with a 95% bootstrap interval over queries (`scripts/analyze_abstention.py`); the
+beta is the one that maximises the signal on the same data, so the differences are slightly
+optimistic. Full tables in `results/ood_auroc.csv` and `results/abstention_ci.csv`.
 
-| target corpus | max cosine (query) | -energy(query), best beta | -energy(fixed point) | 1 - drift |
-|---|---|---|---|---|
-| SciFact | 0.958 | 0.973 (beta 16) | 0.545 | 0.958 |
-| NFCorpus | 0.821 | 0.822 (beta 64) | 0.531 | 0.822 |
-| ArguAna | 1.000 | 1.000 | 0.651 | 1.000 |
-| FiQA | 0.933 | 0.948 (beta 24) | 0.844 | 0.932 |
+| target corpus | MiniLM max cosine | MiniLM -energy(query), beta | MiniLM difference [95% CI] | bge max cosine | bge -energy(query), beta | bge difference [95% CI] |
+|---|---|---|---|---|---|---|
+| SciFact | 0.962 | 0.975 (16) | +0.013 [+0.004, +0.021] | 0.945 | 0.946 (64) | +0.001 [-0.002, +0.003] |
+| NFCorpus | 0.850 | 0.851 (64) | +0.002 [-0.000, +0.003] | 0.875 | 0.876 (128) | +0.001 [-0.000, +0.003] |
+| ArguAna | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 0 |
+| FiQA | 0.952 | 0.964 (24) | +0.012 [+0.007, +0.016] | 0.929 | 0.930 (128) | +0.001 [+0.000, +0.002] |
+| SciDocs | 0.956 | 0.989 (16) | +0.032 [+0.026, +0.040] | 0.985 | 0.992 (32) | +0.007 [+0.004, +0.011] |
+| TREC-COVID | 0.995 | 1.000 (16) | +0.005 [+0.002, +0.007] | 0.975 | 0.996 (24) | +0.021 [+0.010, +0.036] |
 
-Two conclusions. The energy of the converged state carries almost no information about the
-query, because the dynamics land on an attractor whatever the starting point, so it is not an
-abstention signal. The energy of the query state is a soft maximum over all similarities,
-equal to max cosine as beta grows and to mean cosine as beta shrinks, and at beta 16 to 24 it
-is marginally better than max cosine. Cross-dataset shift is an easy setting, so the next
-test is within-domain unanswerable queries, with bootstrap intervals on the AUROC.
+The energy of the converged state is far worse than max cosine everywhere: its AUROC is
+0.52 to 0.89, which is 0.11 to 0.46 below max cosine with every interval clear of zero. The
+dynamics land on an attractor whatever the starting point, so the fixed point forgets where
+the query was. The energy of the query state is a soft maximum over all similarities, equal
+to max cosine as beta grows and to mean cosine as beta shrinks. It is marginally but
+significantly better than max cosine on three of six corpora for MiniLM and two of six for
+bge, and its best beta sits near each encoder's critical beta (16 to 24 for MiniLM, 24 to 128
+for bge). The gain is largest where max cosine is weakest, SciDocs for MiniLM and TREC-COVID
+for bge.
+
+### Within-domain unanswerable queries
+
+Cross-dataset shift is easy. The harder test removes every document relevant to a random
+subset of a corpus's own queries and asks whether a signal can tell those queries from the
+rest (`scripts/run_unanswerable.py`, 5 random splits, beta grid 1 to 64, 50% of queries made
+unanswerable except NFCorpus at 10% because its queries share most relevant documents).
+Mean AUROC over splits at each signal's best beta:
+
+| dataset | max cosine, MiniLM | -energy(query), MiniLM | -energy(fixed point), MiniLM | max cosine, bge | -energy(query), bge | -energy(fixed point), bge |
+|---|---|---|---|---|---|---|
+| SciFact | 0.659 | 0.654 | 0.521 | 0.708 | 0.689 | 0.516 |
+| NFCorpus | 0.577 | 0.577 | 0.556 | 0.598 | 0.587 | 0.517 |
+| ArguAna | 0.555 | 0.554 | 0.507 | 0.635 | 0.620 | 0.507 |
+| FiQA | 0.614 | 0.609 | 0.520 | 0.603 | 0.573 | 0.512 |
+| SciDocs | 0.541 | 0.542 | 0.530 | 0.526 | 0.520 | 0.512 |
+| TREC-COVID | 0.609 | 0.614 | 0.614 | 0.731 | 0.652 | 0.639 |
+
+This is a null result. No Hopfield-derived signal beats max cosine within domain, the
+fixed-point energy stays at chance, and max cosine itself is weak (0.53 to 0.73). The
+standard deviation over splits is 0.01 to 0.07 (`results/unanswerable_auroc.csv`), and
+TREC-COVID has only 25 queries per group. Detecting that a corpus lacks the answer needs a
+reference distribution, not the absolute energy.
 
 ### Sanity check
 

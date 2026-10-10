@@ -1,0 +1,16 @@
+nfcorpus: 3633 docs, 323 queries, 0 identical-id docs removed
+  repeat 0: removed 20.5% of corpus, 267 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.574 -E(q)=0.553 -E(s*)=0.582 -drift=0.598
+  repeat 1: removed 23.2% of corpus, 267 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.572 -E(q)=0.566 -E(s*)=0.538 -drift=0.579
+  repeat 2: removed 35.7% of corpus, 245 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.597 -E(q)=0.586 -E(s*)=0.514 -drift=0.605
+  repeat 3: removed 27.3% of corpus, 263 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.674 -E(q)=0.669 -E(s*)=0.516 -drift=0.680
+  repeat 4: removed 25.1% of corpus, 276 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.571 -E(q)=0.562 -E(s*)=0.552 -drift=0.607
+
+=== Within-domain unanswerable AUROC, mean over repeats at the best beta per signal [BAAI/bge-base-en-v1.5] ===
+signal           max_sim_query       max_sim_state           neg_drift    neg_energy_query    neg_energy_state         neg_entropy      neg_iterations
+dataset                                                                                                                                               
+arguana      0.635¡À0.023 (b=1)  0.586¡À0.011 (b=32)  0.637¡À0.021 (b=64)  0.620¡À0.026 (b=64)   0.507¡À0.010 (b=8)  0.574¡À0.020 (b=32)  0.593¡À0.028 (b=64)
+fiqa        0.603¡À0.022 (b=32)  0.600¡À0.031 (b=64)  0.633¡À0.027 (b=64)  0.573¡À0.018 (b=64)  0.512¡À0.021 (b=24)  0.622¡À0.019 (b=64)  0.635¡À0.020 (b=64)
+nfcorpus    0.598¡À0.044 (b=16)  0.589¡À0.043 (b=64)  0.614¡À0.039 (b=64)  0.587¡À0.047 (b=64)   0.517¡À0.045 (b=4)  0.593¡À0.022 (b=64)  0.595¡À0.024 (b=64)
+scidocs     0.526¡À0.016 (b=64)  0.508¡À0.021 (b=32)  0.532¡À0.020 (b=64)  0.520¡À0.008 (b=64)  0.512¡À0.014 (b=16)  0.514¡À0.041 (b=32)  0.519¡À0.036 (b=64)
+scifact      0.708¡À0.028 (b=8)  0.557¡À0.019 (b=32)  0.709¡À0.026 (b=64)  0.689¡À0.033 (b=64)  0.516¡À0.036 (b=16)  0.559¡À0.018 (b=32)  0.691¡À0.018 (b=64)
+trec-covid   0.731¡À0.036 (b=4)  0.640¡À0.055 (b=64)  0.667¡À0.047 (b=64)  0.652¡À0.066 (b=64)  0.639¡À0.064 (b=64)  0.685¡À0.060 (b=64)  0.640¡À0.064 (b=64)

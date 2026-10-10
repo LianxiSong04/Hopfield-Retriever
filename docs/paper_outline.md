@@ -96,10 +96,15 @@ interpretable temperature, not a new retrieval capability.
 
 ### 4.3 Energy as an abstention signal
 
-- Cross-dataset: table of AUROC for max cosine, query energy, fixed-point energy. Query energy
-  marginally better on two of six corpora, equal elsewhere; fixed-point energy near chance.
-- Within domain (relevant documents removed): all signals weak [0.55 to 0.67]; energy adds
-  nothing over max cosine; fixed-point energy at chance.
+- Cross-dataset: table of AUROC for max cosine, query energy, fixed-point energy, with
+  bootstrap CIs of the difference. Query energy beats max cosine significantly on three of six
+  corpora for MiniLM (SciFact +0.013, FiQA +0.012, SciDocs +0.032) and two of six for bge
+  (SciDocs +0.007, TREC-COVID +0.021), ties elsewhere; its best beta is near the critical beta.
+  Fixed-point energy is 0.11 to 0.46 AUROC below max cosine everywhere.
+- Within domain (relevant documents removed, 5 splits, both encoders): all signals weak, max
+  cosine 0.53 to 0.73, query energy equal or slightly worse (0.52 to 0.69), fixed-point energy
+  0.51 to 0.56 except TREC-COVID with 25 queries per group. A null result for every
+  Hopfield-derived signal.
 - Interpretation: the dynamics erase the query's position; the only usable quantity is a
   smoothed max similarity, and its benefit is bounded by what max similarity already captures.
 
