@@ -44,10 +44,14 @@ state), above it attractors are local.
 | `hopfield_rag/beir_data.py` | BEIR loader for the Hugging Face parquet layout |
 | `hopfield_rag/encode_cache.py` | On-disk cache of corpus and query embeddings |
 | `hopfield_rag/{chunking,embedder,index,pipeline,cli}.py` | The original ingest/ask pipeline |
+| `hopfield_rag/results_io.py` | Merge rows into the result CSVs keyed by dataset and model |
 | `scripts/download_beir.py` | Fetch BEIR datasets into `data/beir` |
-| `scripts/run_beir_sweep.py` | Sweep BM25, dense, Rocchio and Hopfield over beta and alpha |
-| `scripts/run_ood_abstention.py` | AUROC of energy vs max-cosine for in-domain vs foreign queries |
+| `scripts/run_beir_sweep.py` | Sweep BM25, dense, Rocchio and Hopfield over beta and alpha, per embedding model |
+| `scripts/run_ood_abstention.py` | AUROC of energy vs max-cosine, in-domain vs foreign-dataset queries |
+| `scripts/run_unanswerable.py` | AUROC within one domain: queries whose relevant documents were removed |
+| `scripts/critical_beta.py` | Observed critical beta against the corpus nearest-neighbour cosine |
 | `scripts/analyze_results.py` | Paired bootstrap CIs, split-half selection, phase-transition table |
+| `scripts/make_figures.py` | Paper figures from the result CSVs |
 | `tests/` | Unit tests for metrics, dynamics and baselines |
 
 ## Setup
@@ -59,28 +63,54 @@ pip install -r requirements.txt
 ```
 
 ```bash
-python scripts/download_beir.py --datasets scifact nfcorpus arguana fiqa
+python scripts/download_beir.py --datasets scifact nfcorpus arguana fiqa scidocs trec-covid
 ```
 
 ## Run the experiments
 
-Retrieval sweep (writes `results/beir_summary.csv` and `results/perquery/<dataset>.csv.gz`):
+Retrieval sweep (writes `results/beir_summary.csv` and `results/perquery/<dataset>__<model>.csv.gz`).
+The default model is all-MiniLM-L6-v2; a second model takes `--model` and, for instruction-style
+encoders, `--query-prefix`:
 
 ```bash
-python scripts/run_beir_sweep.py --datasets scifact nfcorpus arguana fiqa
+python scripts/run_beir_sweep.py --datasets scifact nfcorpus arguana fiqa scidocs trec-covid
 ```
-
-Out-of-distribution abstention (writes `results/ood_auroc.csv`):
 
 ```bash
-python scripts/run_ood_abstention.py --datasets scifact nfcorpus arguana fiqa
+python scripts/run_beir_sweep.py --datasets scifact nfcorpus arguana fiqa scidocs trec-covid --model BAAI/bge-base-en-v1.5 --query-prefix "Represent this sentence for searching relevant passages: "
 ```
 
-Analysis with paired bootstrap confidence intervals and split-half config selection
-(writes `results/analysis.md`):
+Cross-dataset abstention (writes `results/ood_auroc.csv`):
+
+```bash
+python scripts/run_ood_abstention.py --datasets scifact nfcorpus arguana fiqa scidocs trec-covid
+```
+
+Within-domain abstention (writes `results/unanswerable_auroc.csv`). NFCorpus queries share
+most of their relevant documents, so it uses a 10% unanswerable fraction instead of 50%:
+
+```bash
+python scripts/run_unanswerable.py --datasets scifact arguana fiqa scidocs trec-covid
+```
+
+```bash
+python scripts/run_unanswerable.py --datasets nfcorpus --unanswerable-frac 0.1
+```
+
+Critical beta against corpus geometry (writes `results/critical_beta.csv`), the analysis with
+paired bootstrap confidence intervals and split-half config selection (writes
+`results/analysis.md`), and the figures (writes `results/figures/`):
+
+```bash
+python scripts/critical_beta.py
+```
 
 ```bash
 python scripts/analyze_results.py
+```
+
+```bash
+python scripts/make_figures.py
 ```
 
 Tests:
@@ -91,35 +121,52 @@ python -m pytest -q
 
 ## Results
 
-nDCG@10 on BEIR test splits with all-MiniLM-L6-v2 embeddings. "Best" picks the best
-(beta, alpha) or (m, w) on the test set and is therefore optimistic. The last column selects
-the Hopfield configuration on a random half of the queries and scores the other half,
-averaged over 50 splits. Full tables with bootstrap confidence intervals are in
-[results/analysis.md](results/analysis.md).
+nDCG@10 on BEIR test splits, two embedding models, beta grid 1 to 256, alpha grid 0 to 1.
+"Best" picks the best (beta, alpha) or (m, w) on the test set and is therefore optimistic.
+The split-half columns select the configuration on a random half of the queries and score
+the other half, averaged over 50 splits; those are the honest numbers. Full tables with
+paired bootstrap confidence intervals are in [results/analysis.md](results/analysis.md).
 
-| dataset | queries | BM25 | dense | Rocchio PRF, best | Hopfield, best | Hopfield minus dense, split-half |
-|---|---|---|---|---|---|---|
-| SciFact | 300 | 0.686 | 0.645 | 0.642 | 0.647 | -0.003 |
-| NFCorpus | 323 | 0.322 | 0.316 | 0.334 | 0.333 | +0.013 |
-| ArguAna | 1406 | 0.495 | 0.502 | 0.585 | 0.596 | +0.092 |
-| FiQA | 648 | 0.251 | 0.369 | 0.366 | 0.369 | -0.001 |
+| dataset | queries | model | BM25 | dense | Rocchio, best | Hopfield, best | Hopfield minus dense, split-half | Rocchio minus dense, split-half |
+|---|---|---|---|---|---|---|---|---|
+| SciFact | 300 | MiniLM | 0.686 | 0.645 | 0.642 | 0.647 | -0.004 | -0.009 |
+| SciFact | 300 | bge-base | 0.686 | 0.740 | 0.745 | 0.749 | +0.005 | -0.001 |
+| NFCorpus | 323 | MiniLM | 0.322 | 0.316 | 0.334 | 0.333 | +0.012 | +0.016 |
+| NFCorpus | 323 | bge-base | 0.322 | 0.374 | 0.383 | 0.383 | +0.006 | +0.008 |
+| ArguAna | 1406 | MiniLM | 0.495 | 0.502 | 0.585 | 0.596 | +0.093 | +0.083 |
+| ArguAna | 1406 | bge-base | 0.495 | 0.639 | 0.698 | 0.703 | +0.061 | +0.059 |
+| FiQA | 648 | MiniLM | 0.251 | 0.369 | 0.366 | 0.369 | -0.002 | -0.004 |
+| FiQA | 648 | bge-base | 0.251 | 0.406 | 0.410 | 0.408 | -0.001 | +0.002 |
+| SciDocs | 1000 | MiniLM | 0.158 | 0.216 | 0.221 | 0.222 | +0.005 | +0.001 |
+| SciDocs | 1000 | bge-base | 0.158 | 0.217 | 0.223 | 0.221 | +0.003 | +0.003 |
+| TREC-COVID | 50 | MiniLM | 0.621 | 0.472 | 0.484 | 0.484 | -0.017 | -0.008 |
+| TREC-COVID | 50 | bge-base | 0.621 | 0.781 | 0.819 | 0.819 | +0.028 | +0.021 |
 
 What the sweep shows:
 
-1. **Hopfield retrieval behaves like pseudo-relevance feedback.** On every dataset the best
-   Hopfield configuration lands within about 0.01 nDCG of the best Rocchio configuration, and
-   both help or fail on the same datasets.
+1. **Hopfield retrieval behaves like pseudo-relevance feedback.** On all twelve
+   dataset-model pairs the best Hopfield configuration lands within 0.01 nDCG@10 of the best
+   Rocchio configuration, and their per-query gains against dense correlate at 0.84 to 0.91
+   wherever either method moves the needle. Soft feedback beats hard Rocchio by a small,
+   significant margin on ArguAna with MiniLM (+0.011, CI +0.005 to +0.018) and SciFact with
+   bge (+0.004, CI +0.001 to +0.008); elsewhere the paired difference includes zero.
 2. **One update step is as good as the fixed point.** The single-step variant matches the
    converged one everywhere, so the iteration itself contributes nothing measurable.
-3. **Gains are dataset-specific.** On NFCorpus the gain is concentrated on queries with more
-   than five relevant documents and is negative for queries with one. On ArguAna the query
-   text is itself a corpus document, so feedback pulls in the titled document version of the
-   query, which is a property of that dataset rather than of the method.
-4. **Beta has a phase transition between 16 and 24 for these embeddings.** Below it every
-   query converges to the same corpus-mean attractor and alpha = 0 retrieval scores near zero.
-   Convergence is slowest right at the transition. The 12 to 16 "sweet spot" reported in the
-   original project write-up sits on that edge, which explains the discontinuities in its
-   heatmaps.
+3. **Gains are dataset properties.** ArguAna's gain comes from the query appearing in the
+   corpus as a titled document. NFCorpus's gain is concentrated on queries with more than
+   five relevant documents and is negative for queries with one. SciFact, FiQA and SciDocs
+   show nothing beyond noise, and TREC-COVID has only 50 queries.
+4. **Beta has a sharp phase transition whose location depends on the encoder.** Below it
+   every query converges to the same corpus-mean attractor and alpha = 0 retrieval scores
+   near zero; convergence is slowest at the transition; above it attractors are local.
+   For MiniLM the transition is at beta 15 to 34, for bge-base at 27 to 65, because bge
+   embeddings are far more anisotropic (mean pairwise cosine 0.5 to 0.6 against 0.06 to
+   0.2). With unit-norm memories the separation is Delta = 1 minus the mean
+   nearest-neighbour cosine, and log(1/Delta) predicts the observed log critical beta with
+   r = 0.88 over the twelve pairs (`results/critical_beta.csv`). The 12 to 16 "sweet spot"
+   in the original project write-up sits on MiniLM's transition edge, which explains the
+   discontinuities in its heatmaps. A beta grid that stops at 64 under-serves bge: its best
+   configurations sit at 128 to 256.
 
 ### Energy as an abstention signal
 
@@ -143,9 +190,11 @@ test is within-domain unanswerable queries, with bootstrap intervals on the AURO
 
 ### Sanity check
 
-The dense baseline reproduces the published all-MiniLM-L6-v2 numbers (MTEB nDCG@10):
-SciFact 0.6451 vs 64.51, NFCorpus 0.3160 vs 31.59, ArguAna 0.5023 vs 50.17. The metric and
-loader code is therefore comparable with BEIR.
+The dense baseline matches the MTEB leaderboard nDCG@10 for both encoders to the second
+decimal on every dataset (MiniLM: SciFact 0.645, NFCorpus 0.316, ArguAna 0.502, FiQA 0.369,
+SciDocs 0.216, TREC-COVID 0.472; bge-base: 0.740, 0.374, 0.639, 0.406, 0.217, 0.781). The
+metric and loader code is therefore comparable with BEIR. Re-check against the current
+leaderboard before quoting these in a paper.
 
 ## Original pipeline
 

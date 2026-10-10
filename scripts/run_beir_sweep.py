@@ -24,6 +24,7 @@ from hopfield_rag.embedder import DenseEmbedder
 from hopfield_rag.encode_cache import encode_cached, model_slug
 from hopfield_rag.hopfield import ModernHopfieldNetwork
 from hopfield_rag.metrics import evaluate_run
+from hopfield_rag.results_io import merge_csv
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -33,6 +34,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--cache-dir", default="data/cache")
     parser.add_argument("--out-dir", default="results")
     parser.add_argument("--model", default="sentence-transformers/all-MiniLM-L6-v2")
+    parser.add_argument("--query-prefix", default="", help="Instruction prepended to queries before encoding (e5/bge style)")
+    parser.add_argument("--doc-prefix", default="", help="Prefix prepended to documents before encoding")
     parser.add_argument("--betas", nargs="+", type=float, default=[1, 2, 4, 8, 12, 16, 24, 32, 64])
     parser.add_argument("--alphas", nargs="+", type=float, default=[0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0])
     parser.add_argument("--prf-depths", nargs="+", type=int, default=[1, 3, 5, 10])
@@ -49,15 +52,7 @@ def to_run(query_ids: list[str], doc_ids: list[str], indices: np.ndarray) -> dic
     return {qid: [doc_ids[j] for j in row] for qid, row in zip(query_ids, indices)}
 
 
-def write_summary(path: Path, rows: list[dict]) -> pd.DataFrame:
-    """Merge this run's rows into the summary file, replacing earlier rows for the same datasets."""
-    new = pd.DataFrame(rows)
-    if path.exists() and not new.empty:
-        old = pd.read_csv(path)
-        old = old[~old["dataset"].isin(new["dataset"].unique())]
-        new = pd.concat([old, new], ignore_index=True)
-    new.to_csv(path, index=False)
-    return new
+write_summary = merge_csv
 
 
 def main() -> None:
@@ -65,7 +60,7 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     (out_dir / "perquery").mkdir(parents=True, exist_ok=True)
     cache_dir = Path(args.cache_dir)
-    slug = model_slug(args.model)
+    slug = model_slug(args.model, args.query_prefix, args.doc_prefix)
 
     embedder = DenseEmbedder(args.model)
     summary_rows: list[dict] = []
@@ -73,10 +68,14 @@ def main() -> None:
     for name in args.datasets:
         t_ds = time.time()
         data = load_beir(name, root=args.data_root)
-        print(f"\n=== {name}: {len(data.doc_ids)} docs, {len(data.query_ids)} test queries ===", flush=True)
+        print(f"\n=== {name}: {len(data.doc_ids)} docs, {len(data.query_ids)} test queries [{args.model}] ===", flush=True)
 
-        doc_vectors = encode_cached(embedder, data.doc_texts, cache_dir / f"{name}__{slug}__corpus.npy")
-        query_vectors = encode_cached(embedder, data.query_texts, cache_dir / f"{name}__{slug}__queries-test.npy")
+        doc_vectors = encode_cached(
+            embedder, [args.doc_prefix + t for t in data.doc_texts], cache_dir / f"{name}__{slug}__corpus.npy"
+        )
+        query_vectors = encode_cached(
+            embedder, [args.query_prefix + t for t in data.query_texts], cache_dir / f"{name}__{slug}__queries-test.npy"
+        )
         print(f"embeddings ready: docs {doc_vectors.shape}, queries {query_vectors.shape} ({time.time() - t_ds:.0f}s)", flush=True)
 
         perquery_rows: list[dict] = []
@@ -84,11 +83,19 @@ def main() -> None:
         def record(method: str, params: dict, indices: np.ndarray, extra: dict[str, dict] | None = None) -> dict:
             run = to_run(data.query_ids, data.doc_ids, indices)
             mean, per_query = evaluate_run(run, data.qrels, ks=(10, 100))
-            row = {"dataset": name, "method": method, **params, **mean}
+            row = {"dataset": name, "model": args.model, "slug": slug, "method": method, **params, **mean}
             summary_rows.append(row)
             for qid, metrics in per_query.items():
                 perquery_rows.append(
-                    {"dataset": name, "method": method, **params, "qid": qid, **metrics, **((extra or {}).get(qid, {}))}
+                    {
+                        "dataset": name,
+                        "model": args.model,
+                        "method": method,
+                        **params,
+                        "qid": qid,
+                        **metrics,
+                        **((extra or {}).get(qid, {})),
+                    }
                 )
             return mean
 
@@ -162,14 +169,14 @@ def main() -> None:
             )
         print(f"mhn (best)      ndcg@10={best_mhn[0]:.4f} at beta,alpha={best_mhn[1]}", flush=True)
 
-        pd.DataFrame(perquery_rows).to_csv(out_dir / "perquery" / f"{name}.csv.gz", index=False, compression="gzip")
+        pd.DataFrame(perquery_rows).to_csv(out_dir / "perquery" / f"{name}__{slug}.csv.gz", index=False, compression="gzip")
         write_summary(out_dir / "beir_summary.csv", summary_rows)
         print(f"{name} done in {time.time() - t_ds:.0f}s", flush=True)
 
     summary = write_summary(out_dir / "beir_summary.csv", summary_rows)
     print("\n=== Best nDCG@10 per method (all datasets in summary file) ===")
-    best = summary.sort_values("ndcg@10", ascending=False).groupby(["dataset", "method"], as_index=False).first()
-    cols = [c for c in ["dataset", "method", "beta", "alpha", "prf_depth", "prf_weight", "ndcg@10", "recall@10", "recall@100", "mrr@10"] if c in best.columns]
+    best = summary.sort_values("ndcg@10", ascending=False).groupby(["dataset", "model", "method"], as_index=False).first()
+    cols = [c for c in ["dataset", "model", "method", "beta", "alpha", "prf_depth", "prf_weight", "ndcg@10", "recall@10", "recall@100", "mrr@10"] if c in best.columns]
     print(best[cols].to_string(index=False))
 
 

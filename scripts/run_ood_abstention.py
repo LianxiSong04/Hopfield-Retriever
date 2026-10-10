@@ -25,6 +25,7 @@ from hopfield_rag.embedder import DenseEmbedder
 from hopfield_rag.encode_cache import encode_cached, model_slug
 from hopfield_rag.hopfield import ModernHopfieldNetwork
 from hopfield_rag.metrics import auroc
+from hopfield_rag.results_io import merge_csv
 
 SIGNALS = {
     # name: (attribute on the trace, sign so that higher = more in-domain)
@@ -45,6 +46,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--cache-dir", default="data/cache")
     parser.add_argument("--out-dir", default="results")
     parser.add_argument("--model", default="sentence-transformers/all-MiniLM-L6-v2")
+    parser.add_argument("--query-prefix", default="", help="Instruction prepended to queries before encoding (e5/bge style)")
+    parser.add_argument("--doc-prefix", default="", help="Prefix prepended to documents before encoding")
     parser.add_argument("--betas", nargs="+", type=float, default=[1, 2, 4, 8, 12, 16, 24, 32, 64])
     parser.add_argument("--max-iter", type=int, default=30)
     parser.add_argument("--tol", type=float, default=1e-5)
@@ -58,7 +61,7 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     cache_dir = Path(args.cache_dir)
-    slug = model_slug(args.model)
+    slug = model_slug(args.model, args.query_prefix, args.doc_prefix)
     rng = np.random.default_rng(args.seed)
     embedder = DenseEmbedder(args.model)
 
@@ -66,20 +69,40 @@ def main() -> None:
     queries: dict[str, np.ndarray] = {}
     for name in args.datasets:
         data = load_beir(name, root=args.data_root)
-        corpora[name] = encode_cached(embedder, data.doc_texts, cache_dir / f"{name}__{slug}__corpus.npy")
-        q = encode_cached(embedder, data.query_texts, cache_dir / f"{name}__{slug}__queries-test.npy")
+        corpora[name] = encode_cached(
+            embedder, [args.doc_prefix + t for t in data.doc_texts], cache_dir / f"{name}__{slug}__corpus.npy"
+        )
+        q = encode_cached(
+            embedder, [args.query_prefix + t for t in data.query_texts], cache_dir / f"{name}__{slug}__queries-test.npy"
+        )
         if q.shape[0] > args.max_queries:
             q = q[rng.choice(q.shape[0], size=args.max_queries, replace=False)]
         queries[name] = q
         print(f"{name}: {corpora[name].shape[0]} docs, {queries[name].shape[0]} queries used", flush=True)
 
     rows: list[dict] = []
+    signal_rows: list[dict] = []
     for target in args.datasets:
         for beta in args.betas:
             net = ModernHopfieldNetwork(beta=beta, max_iter=args.max_iter, tol=args.tol)
             net.fit(corpora[target])
             trace_in = net.update(queries[target])
             traces_out = {src: net.update(queries[src]) for src in args.datasets if src != target}
+
+            # Per-query signal values, so AUROC differences can be bootstrapped later.
+            for src, trace in [(target, trace_in), *traces_out.items()]:
+                for i in range(trace.state.shape[0]):
+                    signal_rows.append(
+                        {
+                            "target": target,
+                            "model": args.model,
+                            "source": src,
+                            "beta": beta,
+                            "query_index": i,
+                            "in_domain": int(src == target),
+                            **{signal: float(sign * getattr(trace, attr)[i]) for signal, (attr, sign) in SIGNALS.items()},
+                        }
+                    )
 
             for signal, (attr, sign) in SIGNALS.items():
                 pos = sign * getattr(trace_in, attr).astype(np.float64)
@@ -90,6 +113,7 @@ def main() -> None:
                     rows.append(
                         {
                             "target": target,
+                            "model": args.model,
                             "source": src,
                             "beta": beta,
                             "signal": signal,
@@ -101,6 +125,7 @@ def main() -> None:
                 rows.append(
                     {
                         "target": target,
+                        "model": args.model,
                         "source": "all",
                         "beta": beta,
                         "signal": signal,
@@ -117,9 +142,11 @@ def main() -> None:
                 flush=True,
             )
 
-    df = pd.DataFrame(rows)
-    df.to_csv(out_dir / "ood_auroc.csv", index=False)
-    print("\n=== Pooled AUROC (in-domain vs all other datasets), best beta per signal ===")
+    df = merge_csv(out_dir / "ood_auroc.csv", rows, keys=("target", "model"))
+    df = df[df["model"] == args.model]
+    (out_dir / "ood_signals").mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(signal_rows).to_csv(out_dir / "ood_signals" / f"{slug}.csv.gz", index=False, compression="gzip")
+    print(f"\n=== Pooled AUROC (in-domain vs all other datasets), best beta per signal [{args.model}] ===")
     pooled = df[df["source"] == "all"]
     best = pooled.sort_values("auroc", ascending=False).groupby(["target", "signal"], as_index=False).first()
     print(best.pivot(index="target", columns="signal", values="auroc").round(3).to_string())

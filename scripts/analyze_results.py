@@ -20,6 +20,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from hopfield_rag.encode_cache import model_slug
+
 FAMILIES = ["bm25", "rocchio", "mhn", "mhn_onestep"]
 
 
@@ -103,7 +109,7 @@ def analyse_dataset(name: str, summary: pd.DataFrame, perquery: pd.DataFrame, ou
             file=out,
         )
 
-    mhn = summary[(summary["dataset"] == name) & (summary["method"] == "mhn")]
+    mhn = summary[summary["method"] == "mhn"]
     if not mhn.empty:
         print("\n### Beta phase transition of the Hopfield dynamics\n", file=out)
         print(f"| beta | mean iterations | fraction converged | {metric} at alpha=0 | best alpha | {metric} at best alpha |", file=out)
@@ -142,15 +148,19 @@ def main() -> None:
 
     results_dir = Path(args.results_dir)
     summary = pd.read_csv(results_dir / "beir_summary.csv")
+    if "model" not in summary.columns:
+        summary["model"] = "sentence-transformers/all-MiniLM-L6-v2"
     out = io.StringIO()
     print("# BEIR sweep analysis\n", file=out)
     print("Dense = cosine top-k with the same embeddings. Deltas are paired per query.", file=out)
-    for name in summary["dataset"].unique():
-        path = results_dir / "perquery" / f"{name}.csv.gz"
-        if not path.exists():
-            print(f"\n## {name}: per-query file missing, skipped", file=out)
+    for (name, model), sub in summary.groupby(["dataset", "model"], sort=False):
+        slug = sub["slug"].dropna().iloc[0] if "slug" in sub.columns and sub["slug"].notna().any() else model_slug(model)
+        candidates = [results_dir / "perquery" / f"{name}__{slug}.csv.gz", results_dir / "perquery" / f"{name}.csv.gz"]
+        path = next((p for p in candidates if p.exists()), None)
+        if path is None:
+            print(f"\n## {name} / {model}: per-query file missing, skipped", file=out)
             continue
-        analyse_dataset(name, summary, pd.read_csv(path), out, args.metric, args.reps, args.seed)
+        analyse_dataset(f"{name} / {model}", sub, pd.read_csv(path), out, args.metric, args.reps, args.seed)
 
     text = out.getvalue()
     (results_dir / "analysis.md").write_text(text, encoding="utf-8")
