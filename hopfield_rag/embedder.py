@@ -14,17 +14,18 @@ class DenseEmbedder:
             self._model = SentenceTransformer(self.model_name)
         return self._model
 
-    def fit_transform(self, texts: list[str]) -> np.ndarray:
+    def fit_transform(self, texts: list[str], batch_size: int = 64) -> np.ndarray:
         # Dense encoders are pre-trained; fit is equivalent to transform.
-        return self.transform(texts)
+        return self.transform(texts, batch_size=batch_size)
 
-    def transform(self, texts: list[str]) -> np.ndarray:
+    def transform(self, texts: list[str], batch_size: int = 64, show_progress_bar: bool = False) -> np.ndarray:
         model = self._get_model()
         vectors = model.encode(
             texts,
+            batch_size=batch_size,
             convert_to_numpy=True,
             normalize_embeddings=True,
-            show_progress_bar=False,
+            show_progress_bar=show_progress_bar,
         )
         return vectors.astype(np.float32)
 

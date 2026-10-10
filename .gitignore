@@ -29,3 +29,8 @@ dist/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Downloaded benchmark data and embedding caches (re-created by scripts/run_beir_sweep.py)
+data/
+# Per-query result dumps are large; the summary CSVs stay tracked
+results/perquery/
