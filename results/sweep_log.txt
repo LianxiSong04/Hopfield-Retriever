@@ -1,0 +1,99 @@
+
+=== scifact: 5183 docs, 300 test queries ===
+embeddings ready: docs (5183, 384), queries (300, 384) (0s)
+bm25            ndcg@10=0.6863 recall@100=0.9127
+dense           ndcg@10=0.6451 recall@100=0.9250
+rocchio (best)  ndcg@10=0.6417 at depth,weight=(3, 0.25)
+mhn beta=1     iters=  6.5 ndcg@10 by alpha: 0:0.001 0.2:0.060 0.4:0.312 0.5:0.485 0.6:0.577 0.8:0.647 1:0.645
+mhn beta=2     iters=  8.2 ndcg@10 by alpha: 0:0.001 0.2:0.050 0.4:0.290 0.5:0.459 0.6:0.564 0.8:0.646 1:0.645
+mhn beta=4     iters= 11.0 ndcg@10 by alpha: 0:0.001 0.2:0.037 0.4:0.254 0.5:0.430 0.6:0.551 0.8:0.641 1:0.645
+mhn beta=8     iters= 20.1 ndcg@10 by alpha: 0:0.000 0.2:0.019 0.4:0.206 0.5:0.390 0.6:0.536 0.8:0.641 1:0.645
+mhn beta=12    iters= 29.4 ndcg@10 by alpha: 0:0.038 0.2:0.041 0.4:0.131 0.5:0.310 0.6:0.506 0.8:0.639 1:0.645
+mhn beta=16    iters= 24.6 ndcg@10 by alpha: 0:0.239 0.2:0.253 0.4:0.287 0.5:0.363 0.6:0.465 0.8:0.633 1:0.645
+mhn beta=24    iters=  8.0 ndcg@10 by alpha: 0:0.552 0.2:0.557 0.4:0.570 0.5:0.578 0.6:0.588 0.8:0.615 1:0.645
+mhn beta=32    iters=  5.2 ndcg@10 by alpha: 0:0.596 0.2:0.600 0.4:0.612 0.5:0.615 0.6:0.620 0.8:0.634 1:0.645
+mhn beta=64    iters=  3.3 ndcg@10 by alpha: 0:0.606 0.2:0.609 0.4:0.621 0.5:0.622 0.6:0.626 0.8:0.638 1:0.645
+mhn (best)      ndcg@10=0.6466 at beta,alpha=(1, 0.8)
+scifact done in 8s
+
+=== nfcorpus: 3633 docs, 323 test queries ===
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 103/103 [00:00<00:00, 10213.32it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+embeddings ready: docs (3633, 384), queries (323, 384) (3s)
+bm25            ndcg@10=0.3216 recall@100=0.2506
+dense           ndcg@10=0.3160 recall@100=0.3115
+rocchio (best)  ndcg@10=0.3343 at depth,weight=(1, 0.5)
+mhn beta=1     iters=  5.8 ndcg@10 by alpha: 0:0.011 0.2:0.032 0.4:0.153 0.5:0.217 0.6:0.263 0.8:0.313 1:0.316
+mhn beta=2     iters=  7.0 ndcg@10 by alpha: 0:0.012 0.2:0.030 0.4:0.145 0.5:0.211 0.6:0.258 0.8:0.311 1:0.316
+mhn beta=4     iters=  9.9 ndcg@10 by alpha: 0:0.013 0.2:0.027 0.4:0.132 0.5:0.199 0.6:0.250 0.8:0.309 1:0.316
+mhn beta=8     iters= 16.3 ndcg@10 by alpha: 0:0.013 0.2:0.022 0.4:0.105 0.5:0.180 0.6:0.238 0.8:0.305 1:0.316
+mhn beta=12    iters= 30.0 ndcg@10 by alpha: 0:0.015 0.2:0.023 0.4:0.080 0.5:0.162 0.6:0.223 0.8:0.301 1:0.316
+mhn beta=16    iters= 28.6 ndcg@10 by alpha: 0:0.071 0.2:0.073 0.4:0.091 0.5:0.133 0.6:0.205 0.8:0.306 1:0.316
+mhn beta=24    iters= 16.9 ndcg@10 by alpha: 0:0.267 0.2:0.273 0.4:0.279 0.5:0.283 0.6:0.293 0.8:0.316 1:0.316
+mhn beta=32    iters=  7.6 ndcg@10 by alpha: 0:0.314 0.2:0.320 0.4:0.325 0.5:0.327 0.6:0.329 0.8:0.330 1:0.316
+mhn beta=64    iters=  3.7 ndcg@10 by alpha: 0:0.312 0.2:0.320 0.4:0.328 0.5:0.330 0.6:0.333 0.8:0.332 1:0.316
+mhn (best)      ndcg@10=0.3327 at beta,alpha=(64, 0.6)
+nfcorpus done in 11s
+
+=== arguana: 8674 docs, 1406 test queries ===
+embeddings ready: docs (8674, 384), queries (1406, 384) (7s)
+bm25            ndcg@10=0.4948 recall@100=0.9659
+dense           ndcg@10=0.5023 recall@100=0.9772
+rocchio (best)  ndcg@10=0.5848 at depth,weight=(1, 2.0)
+mhn beta=1     iters=  6.0 ndcg@10 by alpha: 0:0.000 0.2:0.015 0.4:0.236 0.5:0.361 0.6:0.429 0.8:0.490 1:0.502
+mhn beta=2     iters=  8.2 ndcg@10 by alpha: 0:0.000 0.2:0.014 0.4:0.228 0.5:0.358 0.6:0.428 0.8:0.488 1:0.502
+mhn beta=4     iters= 13.3 ndcg@10 by alpha: 0:0.000 0.2:0.013 0.4:0.199 0.5:0.349 0.6:0.421 0.8:0.488 1:0.502
+mhn beta=8     iters= 29.3 ndcg@10 by alpha: 0:0.000 0.2:0.004 0.4:0.103 0.5:0.292 0.6:0.412 0.8:0.486 1:0.502
+mhn beta=12    iters= 26.9 ndcg@10 by alpha: 0:0.060 0.2:0.081 0.4:0.132 0.5:0.225 0.6:0.360 0.8:0.478 1:0.502
+mhn beta=16    iters= 23.3 ndcg@10 by alpha: 0:0.343 0.2:0.372 0.4:0.420 0.5:0.451 0.6:0.479 0.8:0.510 1:0.502
+mhn beta=24    iters= 11.5 ndcg@10 by alpha: 0:0.576 0.2:0.576 0.4:0.568 0.5:0.562 0.6:0.555 0.8:0.536 1:0.502
+mhn beta=32    iters=  5.7 ndcg@10 by alpha: 0:0.593 0.2:0.590 0.4:0.579 0.5:0.571 0.6:0.561 0.8:0.534 1:0.502
+mhn beta=64    iters=  2.7 ndcg@10 by alpha: 0:0.596 0.2:0.592 0.4:0.579 0.5:0.571 0.6:0.561 0.8:0.535 1:0.502
+mhn (best)      ndcg@10=0.5956 at beta,alpha=(64, 0.0)
+arguana done in 57s
+
+=== fiqa: 57638 docs, 648 test queries ===
+embeddings ready: docs (57638, 384), queries (648, 384) (31s)
+bm25            ndcg@10=0.2514 recall@100=0.5593
+dense           ndcg@10=0.3687 recall@100=0.7061
+rocchio (best)  ndcg@10=0.3663 at depth,weight=(3, 0.25)
+mhn beta=1     iters=  6.2 ndcg@10 by alpha: 0:0.000 0.2:0.001 0.4:0.034 0.5:0.142 0.6:0.257 0.8:0.352 1:0.369
+mhn beta=2     iters=  8.4 ndcg@10 by alpha: 0:0.000 0.2:0.001 0.4:0.031 0.5:0.137 0.6:0.256 0.8:0.352 1:0.369
+mhn beta=4     iters= 14.6 ndcg@10 by alpha: 0:0.000 0.2:0.000 0.4:0.029 0.5:0.129 0.6:0.251 0.8:0.352 1:0.369
+mhn beta=8     iters= 30.0 ndcg@10 by alpha: 0:0.000 0.2:0.000 0.4:0.020 0.5:0.097 0.6:0.231 0.8:0.353 1:0.369
+mhn beta=12    iters= 30.0 ndcg@10 by alpha: 0:0.000 0.2:0.000 0.4:0.006 0.5:0.052 0.6:0.202 0.8:0.353 1:0.369
+mhn beta=16    iters= 29.7 ndcg@10 by alpha: 0:0.009 0.2:0.010 0.4:0.019 0.5:0.058 0.6:0.182 0.8:0.341 1:0.369
+mhn beta=24    iters= 15.4 ndcg@10 by alpha: 0:0.235 0.2:0.247 0.4:0.266 0.5:0.274 0.6:0.289 0.8:0.341 1:0.369
+mhn beta=32    iters=  6.4 ndcg@10 by alpha: 0:0.288 0.2:0.302 0.4:0.320 0.5:0.327 0.6:0.337 0.8:0.356 1:0.369
+mhn beta=64    iters=  3.5 ndcg@10 by alpha: 0:0.309 0.2:0.323 0.4:0.340 0.5:0.346 0.6:0.354 0.8:0.365 1:0.369
+mhn (best)      ndcg@10=0.3687 at beta,alpha=(1, 1.0)
+fiqa done in 156s
+
+=== Best nDCG@10 per method (all datasets in summary file) ===
+ dataset      method  beta  alpha  prf_depth  prf_weight  ndcg@10  recall@10  recall@100   mrr@10
+ arguana        bm25   NaN    NaN        NaN         NaN 0.494825   0.782361    0.965861 0.405349
+ arguana       dense   NaN    NaN        NaN         NaN 0.502312   0.790185    0.977240 0.412743
+ arguana         mhn  64.0    0.0        NaN         NaN 0.595610   0.894026    0.995021 0.502232
+ arguana mhn_onestep  64.0    0.0        NaN         NaN 0.595522   0.891892    0.995021 0.502774
+ arguana     rocchio   NaN    NaN        1.0        2.00 0.584793   0.880512    0.992176 0.492356
+    fiqa        bm25   NaN    NaN        NaN         NaN 0.251390   0.317794    0.559333 0.307500
+    fiqa       dense   NaN    NaN        NaN         NaN 0.368671   0.441306    0.706057 0.445122
+    fiqa         mhn  24.0    1.0        NaN         NaN 0.368671   0.441306    0.706057 0.445122
+    fiqa mhn_onestep  12.0    1.0        NaN         NaN 0.368671   0.441306    0.706057 0.445122
+    fiqa     rocchio   NaN    NaN        3.0        0.25 0.366283   0.435183    0.718261 0.440963
+nfcorpus        bm25   NaN    NaN        NaN         NaN 0.321642   0.147310    0.250561 0.525329
+nfcorpus       dense   NaN    NaN        NaN         NaN 0.315991   0.154988    0.311450 0.504558
+nfcorpus         mhn  64.0    0.6        NaN         NaN 0.332706   0.160084    0.326831 0.499609
+nfcorpus mhn_onestep  64.0    0.6        NaN         NaN 0.334161   0.166167    0.333384 0.501735
+nfcorpus     rocchio   NaN    NaN        1.0        0.50 0.334322   0.162521    0.327150 0.500006
+ scifact        bm25   NaN    NaN        NaN         NaN 0.686300   0.818667    0.912667 0.649229
+ scifact       dense   NaN    NaN        NaN         NaN 0.645082   0.783333    0.925000 0.604725
+ scifact         mhn   1.0    0.8        NaN         NaN 0.646591   0.791111    0.913333 0.605136
+ scifact mhn_onestep   2.0    0.8        NaN         NaN 0.647368   0.788889    0.910000 0.606802
+ scifact     rocchio   NaN    NaN        3.0        0.25 0.641709   0.789556    0.931667 0.596554

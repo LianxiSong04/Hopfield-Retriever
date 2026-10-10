@@ -91,14 +91,61 @@ python -m pytest -q
 
 ## Results
 
-See [results/analysis.md](results/analysis.md) for the full tables. Headline numbers are
-summarised in the section below once a sweep has been run.
+nDCG@10 on BEIR test splits with all-MiniLM-L6-v2 embeddings. "Best" picks the best
+(beta, alpha) or (m, w) on the test set and is therefore optimistic. The last column selects
+the Hopfield configuration on a random half of the queries and scores the other half,
+averaged over 50 splits. Full tables with bootstrap confidence intervals are in
+[results/analysis.md](results/analysis.md).
+
+| dataset | queries | BM25 | dense | Rocchio PRF, best | Hopfield, best | Hopfield minus dense, split-half |
+|---|---|---|---|---|---|---|
+| SciFact | 300 | 0.686 | 0.645 | 0.642 | 0.647 | -0.003 |
+| NFCorpus | 323 | 0.322 | 0.316 | 0.334 | 0.333 | +0.013 |
+| ArguAna | 1406 | 0.495 | 0.502 | 0.585 | 0.596 | +0.092 |
+| FiQA | 648 | 0.251 | 0.369 | 0.366 | 0.369 | -0.001 |
+
+What the sweep shows:
+
+1. **Hopfield retrieval behaves like pseudo-relevance feedback.** On every dataset the best
+   Hopfield configuration lands within about 0.01 nDCG of the best Rocchio configuration, and
+   both help or fail on the same datasets.
+2. **One update step is as good as the fixed point.** The single-step variant matches the
+   converged one everywhere, so the iteration itself contributes nothing measurable.
+3. **Gains are dataset-specific.** On NFCorpus the gain is concentrated on queries with more
+   than five relevant documents and is negative for queries with one. On ArguAna the query
+   text is itself a corpus document, so feedback pulls in the titled document version of the
+   query, which is a property of that dataset rather than of the method.
+4. **Beta has a phase transition between 16 and 24 for these embeddings.** Below it every
+   query converges to the same corpus-mean attractor and alpha = 0 retrieval scores near zero.
+   Convergence is slowest right at the transition. The 12 to 16 "sweet spot" reported in the
+   original project write-up sits on that edge, which explains the discontinuities in its
+   heatmaps.
+
+### Energy as an abstention signal
+
+AUROC for separating a corpus's own test queries from the test queries of the other three
+datasets, pooled, best beta per signal. Max cosine to the query is the standard
+dense-retrieval signal and does not depend on beta. Full table in `results/ood_auroc.csv`.
+
+| target corpus | max cosine (query) | -energy(query), best beta | -energy(fixed point) | 1 - drift |
+|---|---|---|---|---|
+| SciFact | 0.958 | 0.973 (beta 16) | 0.545 | 0.958 |
+| NFCorpus | 0.821 | 0.822 (beta 64) | 0.531 | 0.822 |
+| ArguAna | 1.000 | 1.000 | 0.651 | 1.000 |
+| FiQA | 0.933 | 0.948 (beta 24) | 0.844 | 0.932 |
+
+Two conclusions. The energy of the converged state carries almost no information about the
+query, because the dynamics land on an attractor whatever the starting point, so it is not an
+abstention signal. The energy of the query state is a soft maximum over all similarities,
+equal to max cosine as beta grows and to mean cosine as beta shrinks, and at beta 16 to 24 it
+is marginally better than max cosine. Cross-dataset shift is an easy setting, so the next
+test is within-domain unanswerable queries, with bootstrap intervals on the AUROC.
 
 ### Sanity check
 
 The dense baseline reproduces the published all-MiniLM-L6-v2 numbers (MTEB nDCG@10):
-SciFact 0.6451 vs 64.51, NFCorpus 0.3160 vs 31.59. The metric and loader code is therefore
-comparable with BEIR.
+SciFact 0.6451 vs 64.51, NFCorpus 0.3160 vs 31.59, ArguAna 0.5023 vs 50.17. The metric and
+loader code is therefore comparable with BEIR.
 
 ## Original pipeline
 

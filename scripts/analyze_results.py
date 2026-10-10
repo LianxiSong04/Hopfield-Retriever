@@ -65,6 +65,22 @@ def analyse_dataset(name: str, summary: pd.DataFrame, perquery: pd.DataFrame, ou
         d, lo, hi = paired_bootstrap(table[best].values, dense)
         print(f"| {family} | {best} | {means[best]:.4f} | {d:+.4f} | [{lo:+.4f}, {hi:+.4f}] |", file=out)
 
+    mhn_cols = family_columns(list(table.columns), "mhn")
+    prf_cols = family_columns(list(table.columns), "rocchio")
+    if mhn_cols and prf_cols:
+        best_mhn = table[mhn_cols].mean().idxmax()
+        best_prf = table[prf_cols].mean().idxmax()
+        d, lo, hi = paired_bootstrap(table[best_mhn].values, table[best_prf].values)
+        delta_mhn = table[best_mhn].values - dense
+        delta_prf = table[best_prf].values - dense
+        if delta_mhn.std() > 0 and delta_prf.std() > 0:
+            corr = f"{np.corrcoef(delta_mhn, delta_prf)[0, 1]:.3f}"
+        else:
+            corr = "n/a (one method equals dense)"
+        print("\n### Hopfield vs Rocchio on the same queries\n", file=out)
+        print(f"{best_mhn} minus {best_prf}: {d:+.4f} [{lo:+.4f}, {hi:+.4f}]", file=out)
+        print(f"Pearson correlation of per-query deltas against dense: {corr}", file=out)
+
     print(f"\n### Split-half selection ({reps} random halves): choose config on half A, score delta vs dense on half B\n", file=out)
     print("| family | mean delta | std | fraction of halves with delta > 0 | most often chosen |", file=out)
     print("|---|---|---|---|---|", file=out)
