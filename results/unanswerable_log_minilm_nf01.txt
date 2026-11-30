@@ -3,12 +3,14 @@ nfcorpus: 3633 docs, 323 queries, 0 identical-id docs removed
   repeat 1: removed 23.2% of corpus, 267 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.557 -E(q)=0.560 -E(s*)=0.562 -drift=0.592
   repeat 2: removed 35.7% of corpus, 245 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.582 -E(q)=0.585 -E(s*)=0.590 -drift=0.589
   repeat 3: removed 27.3% of corpus, 263 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.656 -E(q)=0.659 -E(s*)=0.584 -drift=0.670
-  repeat 4: removed 25.1% of corpus, 276 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.558 -E(q)=0.552 -E(s*)=0.528 -drift=0.591
+  repeat 4: removed 25.1% of corpus, 276 answerable vs 32 unanswerable | best-beta AUROC max_sim=0.558 -E(q)=0.558 -E(s*)=0.528 -drift=0.591
 
 === Within-domain unanswerable AUROC, mean over repeats at the best beta per signal [sentence-transformers/all-MiniLM-L6-v2] ===
-signal         max_sim_query       max_sim_state           neg_drift    neg_energy_query    neg_energy_state         neg_entropy      neg_iterations
-dataset                                                                                                                                             
-arguana   0.555¡À0.024 (b=24)  0.519¡À0.027 (b=32)  0.555¡À0.024 (b=64)  0.554¡À0.025 (b=64)   0.507¡À0.020 (b=4)  0.521¡À0.021 (b=64)  0.538¡À0.020 (b=32)
-fiqa      0.614¡À0.025 (b=64)  0.555¡À0.030 (b=24)  0.615¡À0.025 (b=64)  0.609¡À0.024 (b=64)   0.520¡À0.025 (b=8)  0.557¡À0.030 (b=24)  0.575¡À0.022 (b=32)
-nfcorpus   0.577¡À0.048 (b=1)  0.548¡À0.045 (b=24)  0.603¡À0.037 (b=24)  0.577¡À0.049 (b=64)  0.556¡À0.033 (b=64)  0.553¡À0.048 (b=24)  0.547¡À0.039 (b=24)
-scifact    0.659¡À0.017 (b=1)  0.600¡À0.021 (b=24)  0.668¡À0.018 (b=24)  0.654¡À0.018 (b=64)  0.521¡À0.026 (b=64)  0.602¡À0.014 (b=24)  0.665¡À0.016 (b=24)
+signal            max_sim_query       max_sim_state            neg_drift     neg_energy_query     neg_energy_state         neg_entropy       neg_iterations
+dataset                                                                                                                                                    
+arguana       0.580¡À0.035 (b=1)  0.526¡À0.030 (b=16)  0.580¡À0.035 (b=256)  0.581¡À0.034 (b=128)   0.518¡À0.019 (b=32)  0.523¡À0.022 (b=16)  0.522¡À0.015 (b=256)
+fiqa        0.597¡À0.024 (b=128)  0.575¡À0.026 (b=24)   0.604¡À0.031 (b=32)  0.597¡À0.024 (b=256)    0.513¡À0.017 (b=1)  0.579¡À0.022 (b=24)   0.599¡À0.016 (b=32)
+nfcorpus     0.577¡À0.048 (b=24)  0.548¡À0.045 (b=24)   0.603¡À0.037 (b=24)   0.577¡À0.049 (b=64)   0.556¡À0.033 (b=64)  0.553¡À0.048 (b=24)   0.547¡À0.039 (b=24)
+scidocs     0.545¡À0.040 (b=256)  0.526¡À0.024 (b=16)   0.550¡À0.024 (b=16)  0.545¡À0.041 (b=256)   0.516¡À0.013 (b=32)  0.531¡À0.021 (b=16)   0.526¡À0.033 (b=16)
+scifact       0.659¡À0.017 (b=4)  0.600¡À0.021 (b=24)   0.668¡À0.018 (b=24)  0.659¡À0.017 (b=256)  0.523¡À0.038 (b=256)  0.602¡À0.014 (b=24)   0.665¡À0.016 (b=24)
+trec-covid    0.601¡À0.066 (b=8)  0.644¡À0.020 (b=24)  0.600¡À0.066 (b=256)  0.601¡À0.065 (b=256)  0.610¡À0.063 (b=128)  0.583¡À0.069 (b=24)   0.582¡À0.082 (b=32)

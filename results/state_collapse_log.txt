@@ -1,0 +1,12 @@
+scifact    all-MiniLM-L6-v2      17s  collapse 1.000 -> 0.146 (nn ref 0.146)  self_recall 0.00 -> 1.00  first beta with self_recall >= 0.5: 19.0
+nfcorpus   all-MiniLM-L6-v2      13s  collapse 1.000 -> 0.191 (nn ref 0.191)  self_recall 0.00 -> 0.99  first beta with self_recall >= 0.5: 26.9
+arguana    all-MiniLM-L6-v2      28s  collapse 1.000 -> 0.146 (nn ref 0.146)  self_recall 0.00 -> 1.00  first beta with self_recall >= 0.5: 19.0
+fiqa       all-MiniLM-L6-v2     305s  collapse 1.000 -> 0.108 (nn ref 0.108)  self_recall 0.00 -> 1.00  first beta with self_recall >= 0.5: 26.9
+scidocs    all-MiniLM-L6-v2     132s  collapse 1.000 -> 0.083 (nn ref 0.083)  self_recall 0.00 -> 0.99  first beta with self_recall >= 0.5: 22.6
+trec-covid all-MiniLM-L6-v2     498s  collapse 1.000 -> 0.429 (nn ref 0.425)  self_recall 0.00 -> 0.96  first beta with self_recall >= 0.5: 64.0
+scifact    bge-base-en-v1.5      13s  collapse 1.000 -> 0.589 (nn ref 0.589)  self_recall 0.00 -> 0.99  first beta with self_recall >= 0.5: 45.3
+nfcorpus   bge-base-en-v1.5       9s  collapse 1.000 -> 0.644 (nn ref 0.643)  self_recall 0.00 -> 0.98  first beta with self_recall >= 0.5: 64.0
+arguana    bge-base-en-v1.5      24s  collapse 1.000 -> 0.489 (nn ref 0.489)  self_recall 0.00 -> 1.00  first beta with self_recall >= 0.5: 32.0
+fiqa       bge-base-en-v1.5     192s  collapse 1.000 -> 0.584 (nn ref 0.583)  self_recall 0.00 -> 0.99  first beta with self_recall >= 0.5: 64.0
+scidocs    bge-base-en-v1.5      84s  collapse 1.000 -> 0.567 (nn ref 0.567)  self_recall 0.00 -> 0.98  first beta with self_recall >= 0.5: 53.8
+trec-covid bge-base-en-v1.5     329s  collapse 1.000 -> 0.663 (nn ref 0.661)  self_recall 0.00 -> 0.84  first beta with self_recall >= 0.5: 90.5

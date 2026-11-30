@@ -1,0 +1,23 @@
+\begin{tabular}{@{}llrrrlrlrl@{}}
+\toprule
+Dataset & Enc. & BM25 & Dense & \multicolumn{2}{c}{Rocchio} & \multicolumn{2}{c}{Hopfield} & \multicolumn{2}{c}{One step} \\
+\midrule
+SciFact & MiniLM & 68.6 & 64.5 & 64.5 & {\scriptsize none} & 64.7 & {\scriptsize $\beta{=}1,\,\alpha{=}0.8$} & 64.7 & {\scriptsize $\beta{=}2,\,\alpha{=}0.8$} \\
+ & BGE &  & 74.0 & 74.5 & {\scriptsize $m{=}1,\,w{=}0.25$} & 74.8 & {\scriptsize $\beta{=}128,\,\alpha{=}0.8$} & 74.7 & {\scriptsize $\beta{=}128,\,\alpha{=}0.6$} \\
+\addlinespace[2pt]
+NFCorpus & MiniLM & 32.2 & 31.6 & 33.4 & {\scriptsize $m{=}1,\,w{=}0.5$} & 33.3 & {\scriptsize $\beta{=}64,\,\alpha{=}0.6$} & 33.4 & {\scriptsize $\beta{=}64,\,\alpha{=}0.6$} \\
+ & BGE &  & 37.4 & 38.3 & {\scriptsize $m{=}3,\,w{=}0.5$} & 38.3 & {\scriptsize $\beta{=}256,\,\alpha{=}0.6$} & 38.3 & {\scriptsize $\beta{=}256,\,\alpha{=}0.6$} \\
+\addlinespace[2pt]
+ArguAna & MiniLM & 49.5 & 50.2 & 58.5 & {\scriptsize $m{=}1,\,w{=}2$} & 59.6 & {\scriptsize $\beta{=}256,\,\alpha{=}0$} & 59.6 & {\scriptsize $\beta{=}256,\,\alpha{=}0$} \\
+ & BGE &  & 63.9 & 69.8 & {\scriptsize $m{=}1,\,w{=}2$} & 70.3 & {\scriptsize $\beta{=}128,\,\alpha{=}0$} & 70.3 & {\scriptsize $\beta{=}64,\,\alpha{=}0.2$} \\
+\addlinespace[2pt]
+FiQA & MiniLM & 25.1 & 36.9 & 36.9 & {\scriptsize none} & 36.9 & {\scriptsize $\beta{=}1,\,\alpha{=}1$} & 36.9 & {\scriptsize $\beta{=}1,\,\alpha{=}1$} \\
+ & BGE &  & 40.6 & 41.0 & {\scriptsize $m{=}3,\,w{=}0.25$} & 40.8 & {\scriptsize $\beta{=}256,\,\alpha{=}0.8$} & 40.6 & {\scriptsize $\beta{=}128,\,\alpha{=}0.8$} \\
+\addlinespace[2pt]
+SCIDOCS & MiniLM & 15.8 & 21.6 & 22.1 & {\scriptsize $m{=}1,\,w{=}0.25$} & 22.2 & {\scriptsize $\beta{=}64,\,\alpha{=}0.8$} & 22.3 & {\scriptsize $\beta{=}64,\,\alpha{=}0.6$} \\
+ & BGE &  & 21.7 & 22.3 & {\scriptsize $m{=}3,\,w{=}1$} & 22.1 & {\scriptsize $\beta{=}128,\,\alpha{=}0.8$} & 22.3 & {\scriptsize $\beta{=}128,\,\alpha{=}0.6$} \\
+\addlinespace[2pt]
+TREC-COVID & MiniLM & 62.1 & 47.2 & 48.4 & {\scriptsize $m{=}1,\,w{=}0.5$} & 48.4 & {\scriptsize $\beta{=}128,\,\alpha{=}0.6$} & 48.0 & {\scriptsize $\beta{=}128,\,\alpha{=}0.4$} \\
+ & BGE &  & 78.1 & 81.8 & {\scriptsize $m{=}10,\,w{=}2$} & 81.9 & {\scriptsize $\beta{=}64,\,\alpha{=}0.8$} & 81.9 & {\scriptsize $\beta{=}64,\,\alpha{=}0.4$} \\
+\bottomrule
+\end{tabular}

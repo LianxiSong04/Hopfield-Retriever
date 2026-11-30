@@ -1,5 +1,10 @@
 # Associative memory for LLMs: from the HRAG project to a retrieval analysis paper
 
+> **Update (30 November 2026).** The paper now exists at `paper/main.pdf`. Final numbers differ slightly
+> from this October summary: best Hopfield and Rocchio configurations are within 1.1 nDCG@10 points, the
+> critical beta is 11 to 30 (MiniLM) and 26 to 65 (BGE) and lies within a factor of about two of
+> 5.6 / Delta, and query energy beats max cosine by at most 0.034 AUROC across domains.
+
 *Status as of 12 October 2026.*
 
 ## Where it came from

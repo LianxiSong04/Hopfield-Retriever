@@ -1,0 +1,13 @@
+dataset,model,ndcg_at_10,source
+scifact,sentence-transformers/all-MiniLM-L6-v2,64.51,"Muennighoff et al. (2023), MTEB paper, Table 11 (MiniLM-L6); read 2026-11-30"
+nfcorpus,sentence-transformers/all-MiniLM-L6-v2,31.59,"Muennighoff et al. (2023), MTEB paper, Table 11 (MiniLM-L6); read 2026-11-30"
+arguana,sentence-transformers/all-MiniLM-L6-v2,50.17,"Muennighoff et al. (2023), MTEB paper, Table 11 (MiniLM-L6); read 2026-11-30"
+fiqa,sentence-transformers/all-MiniLM-L6-v2,36.87,"Muennighoff et al. (2023), MTEB paper, Table 11 (MiniLM-L6); read 2026-11-30"
+scidocs,sentence-transformers/all-MiniLM-L6-v2,21.64,"Muennighoff et al. (2023), MTEB paper, Table 11 (MiniLM-L6); read 2026-11-30"
+trec-covid,sentence-transformers/all-MiniLM-L6-v2,47.25,"Muennighoff et al. (2023), MTEB paper, Table 11 (MiniLM-L6); read 2026-11-30"
+scifact,BAAI/bge-base-en-v1.5,74.04,"Hugging Face model card BAAI/bge-base-en-v1.5, model-index metadata; read 2026-11-30"
+nfcorpus,BAAI/bge-base-en-v1.5,37.39,"Hugging Face model card BAAI/bge-base-en-v1.5, model-index metadata; read 2026-11-30"
+arguana,BAAI/bge-base-en-v1.5,63.61,"Hugging Face model card BAAI/bge-base-en-v1.5, model-index metadata; read 2026-11-30"
+fiqa,BAAI/bge-base-en-v1.5,40.65,"Hugging Face model card BAAI/bge-base-en-v1.5, model-index metadata; read 2026-11-30"
+scidocs,BAAI/bge-base-en-v1.5,21.73,"Hugging Face model card BAAI/bge-base-en-v1.5, model-index metadata; read 2026-11-30"
+trec-covid,BAAI/bge-base-en-v1.5,78.07,"Hugging Face model card BAAI/bge-base-en-v1.5, model-index metadata; read 2026-11-30"

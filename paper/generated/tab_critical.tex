@@ -1,0 +1,25 @@
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+ & & & & & \multicolumn{3}{c}{Observed transition} & & Equidistant \\
+\cmidrule(lr){6-8}
+Dataset & Enc. & $N$ & NN cos. & $\Delta$ & $\beta_c$ & self-recall & nDCG & $\beta_c\Delta$ & $\beta\Delta$ at $N$ \\
+\midrule
+SciFact & MiniLM & 5{,}183 & 0.676 & 0.324 & 14.6 & 19.0 & 17.4 & 4.7 & 11.9 \\
+ & BGE &  & 0.826 & 0.174 & 38.1 & 40.8 & 42.7 & 6.6 &  \\
+\addlinespace[2pt]
+NFCorpus & MiniLM & 3{,}633 & 0.739 & 0.261 & 19.1 & 25.0 & 19.1 & 5.0 & 11.5 \\
+ & BGE &  & 0.863 & 0.137 & 51.3 & 58.4 & 46.5 & 7.1 &  \\
+\addlinespace[2pt]
+ArguAna & MiniLM & 8{,}674 & 0.771 & 0.229 & 11.4 & 18.3 & 15.3 & 2.6 & 12.5 \\
+ & BGE &  & 0.825 & 0.175 & 26.1 & 27.0 & 27.5 & 4.6 &  \\
+\addlinespace[2pt]
+FiQA & MiniLM & 57{,}638 & 0.659 & 0.341 & 17.5 & 26.1 & 20.8 & 6.0 & 14.6 \\
+ & BGE &  & 0.821 & 0.179 & 56.9 & 62.7 & 48.0 & 10.2 &  \\
+\addlinespace[2pt]
+SCIDOCS & MiniLM & 25{,}657 & 0.684 & 0.316 & 13.7 & 22.5 & 17.5 & 4.3 & 13.7 \\
+ & BGE &  & 0.836 & 0.164 & 43.7 & 52.7 & 45.7 & 7.2 &  \\
+\addlinespace[2pt]
+TREC-COVID & MiniLM & 171{,}332 & 0.824 & 0.176 & 30.4 & 58.7 & 34.1 & 5.3 & 15.7 \\
+ & BGE &  & 0.890 & 0.110 & 65.4 & 89.1 & 64.5 & 7.2 &  \\
+\bottomrule
+\end{tabular}

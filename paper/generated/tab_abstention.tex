@@ -1,0 +1,25 @@
+\begin{tabular}{@{}llrlrlr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Query energy $-E(q)$: $\Delta$AUROC vs.\ max cosine} & \\
+\cmidrule(lr){4-6}
+Corpus & Enc. & Max cos. & held-out $\beta$ & $\beta$ & best $\beta$ {\scriptsize[95\% CI]} & $-E(s^*)$ \\
+\midrule
+SciFact & MiniLM & 0.962 & \textbf{\boldmath +0.012}\,{\scriptsize$\pm$0.003} & 16 & \textbf{\boldmath +0.013} {\scriptsize[+0.004, +0.021]} & 0.563 \\
+ & BGE & 0.945 & 0.000\,{\scriptsize$\pm$0.001} & 64 & +0.001 {\scriptsize[$-$0.002, +0.003]} & 0.515 \\
+\addlinespace[2pt]
+NFCorpus & MiniLM & 0.850 & +0.001\,{\scriptsize$\pm$0.002} & 64 & +0.002 {\scriptsize[0.000, +0.003]} & 0.536 \\
+ & BGE & 0.875 & +0.001\,{\scriptsize$\pm$0.002} & 128 & +0.001 {\scriptsize[0.000, +0.002]} & 0.739 \\
+\addlinespace[2pt]
+ArguAna & MiniLM & 1.000 & 0.000\,{\scriptsize$\pm$0.000} & 24 & 0.000 {\scriptsize[0.000, 0.000]} & 0.650 \\
+ & BGE & 1.000 & 0.000\,{\scriptsize$\pm$0.000} & 24 & 0.000 {\scriptsize[0.000, 0.000]} & 0.539 \\
+\addlinespace[2pt]
+FiQA & MiniLM & 0.952 & \textbf{\boldmath +0.012}\,{\scriptsize$\pm$0.002} & 24 & \textbf{\boldmath +0.012} {\scriptsize[+0.007, +0.016]} & 0.819 \\
+ & BGE & 0.929 & +0.001\,{\scriptsize$\pm$0.001} & 128 & +0.001 {\scriptsize[0.000, +0.002]} & 0.628 \\
+\addlinespace[2pt]
+SCIDOCS & MiniLM & 0.956 & \textbf{\boldmath +0.034}\,{\scriptsize$\pm$0.003} & 16 & \textbf{\boldmath +0.032} {\scriptsize[+0.026, +0.039]} & 0.814 \\
+ & BGE & 0.985 & \textbf{\boldmath +0.007}\,{\scriptsize$\pm$0.002} & 32 & \textbf{\boldmath +0.007} {\scriptsize[+0.004, +0.011]} & 0.745 \\
+\addlinespace[2pt]
+TREC-COVID & MiniLM & 0.995 & \textbf{\boldmath +0.005}\,{\scriptsize$\pm$0.001} & 16 & \textbf{\boldmath +0.005} {\scriptsize[+0.002, +0.008]} & 0.887 \\
+ & BGE & 0.975 & \textbf{\boldmath +0.021}\,{\scriptsize$\pm$0.006} & 24 & \textbf{\boldmath +0.021} {\scriptsize[+0.010, +0.036]} & 0.776 \\
+\bottomrule
+\end{tabular}

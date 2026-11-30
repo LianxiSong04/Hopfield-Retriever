@@ -1,5 +1,8 @@
 # Paper outline: What does a Modern Hopfield Network buy you as a retriever?
 
+> **Superseded (30 November 2026).** The paper is written: see `paper/main.pdf`. This outline is kept
+> for history. Its numbers predate the final analysis; where they differ, the paper is correct.
+
 Working title alternatives:
 - *Hopfield retrieval is soft pseudo-relevance feedback: an equivalence, a phase transition, and a null result for energy-based abstention*
 - *Associative retrieval over sentence embeddings: when iterated Hopfield updates help, and why beta has a cliff*

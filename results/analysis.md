@@ -1,6 +1,7 @@
 # BEIR sweep analysis
 
-Dense = cosine top-k with the same embeddings. Deltas are paired per query.
+Dense = cosine top-k with the same embeddings. Deltas are paired per query. Every family
+includes the no-feedback configuration (Hopfield alpha = 1; dense added to Rocchio).
 
 ## scifact / sentence-transformers/all-MiniLM-L6-v2  (300 queries, metric ndcg@10)
 
@@ -11,20 +12,22 @@ dense ndcg@10: 0.6451
 | family | best config | mean | delta vs dense | 95% CI |
 |---|---|---|---|---|
 | bm25 | bm25 | 0.6863 | +0.0412 | [+0.0072, +0.0762] |
-| rocchio | rocchio m=3 w=0.25 | 0.6417 | -0.0034 | [-0.0125, +0.0052] |
+| rocchio | dense | 0.6451 | +0.0000 | [+0.0000, +0.0000] |
 | mhn | mhn b=1 a=0.8 | 0.6466 | +0.0015 | [-0.0101, +0.0140] |
 | mhn_onestep | mhn_onestep b=2 a=0.8 | 0.6474 | +0.0023 | [-0.0087, +0.0137] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=1 a=0.8 minus rocchio m=3 w=0.25: +0.0049 [-0.0068, +0.0175]
-Pearson correlation of per-query deltas against dense: 0.353
+best Hopfield (mhn b=1 a=0.8) minus best Rocchio (dense): +0.0015 [-0.0101, +0.0140]
+best Hopfield minus best one-step (mhn_onestep b=2 a=0.8): -0.0008 [-0.0041, +0.0022]
+per-query delta correlation, best non-dense configurations (mhn b=1 a=0.8 vs rocchio m=3 w=0.25): 0.353
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0069, identical on 96.0% of queries, delta correlation 0.959
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
 | family | mean delta | std | fraction of halves with delta > 0 | most often chosen |
 |---|---|---|---|---|
-| rocchio | -0.0086 | 0.0053 | 0.00 | rocchio m=3 w=0.25 |
+| rocchio | -0.0044 | 0.0070 | 0.00 | dense |
 | mhn | -0.0036 | 0.0055 | 0.10 | mhn b=1 a=0.8 |
 | mhn_onestep | -0.0037 | 0.0066 | 0.16 | mhn_onestep b=8 a=0.8 |
 
@@ -65,10 +68,12 @@ dense ndcg@10: 0.3160
 | mhn | mhn b=64 a=0.6 | 0.3327 | +0.0167 | [+0.0053, +0.0284] |
 | mhn_onestep | mhn_onestep b=64 a=0.6 | 0.3342 | +0.0182 | [+0.0087, +0.0278] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=64 a=0.6 minus rocchio m=1 w=0.5: -0.0016 [-0.0062, +0.0036]
-Pearson correlation of per-query deltas against dense: 0.913
+best Hopfield (mhn b=64 a=0.6) minus best Rocchio (rocchio m=1 w=0.5): -0.0016 [-0.0062, +0.0036]
+best Hopfield minus best one-step (mhn_onestep b=64 a=0.6): -0.0015 [-0.0063, +0.0032]
+per-query delta correlation, best non-dense configurations (mhn b=64 a=0.6 vs rocchio m=1 w=0.5): 0.913
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0052, identical on 89.8% of queries, delta correlation 0.970
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
@@ -117,10 +122,12 @@ dense ndcg@10: 0.5023
 | mhn | mhn b=256 a=0 | 0.5962 | +0.0939 | [+0.0804, +0.1065] |
 | mhn_onestep | mhn_onestep b=256 a=0 | 0.5962 | +0.0939 | [+0.0804, +0.1064] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=256 a=0 minus rocchio m=1 w=2: +0.0114 [+0.0047, +0.0181]
-Pearson correlation of per-query deltas against dense: 0.852
+best Hopfield (mhn b=256 a=0) minus best Rocchio (rocchio m=1 w=2): +0.0114 [+0.0047, +0.0181]
+best Hopfield minus best one-step (mhn_onestep b=256 a=0): +0.0000 [+0.0000, +0.0000]
+per-query delta correlation, best non-dense configurations (mhn b=256 a=0 vs rocchio m=1 w=2): 0.852
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0005, identical on 99.7% of queries, delta correlation 0.998
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
@@ -155,20 +162,22 @@ dense ndcg@10: 0.3687
 | family | best config | mean | delta vs dense | 95% CI |
 |---|---|---|---|---|
 | bm25 | bm25 | 0.2514 | -0.1173 | [-0.1423, -0.0934] |
-| rocchio | rocchio m=3 w=0.25 | 0.3663 | -0.0024 | [-0.0062, +0.0014] |
+| rocchio | dense | 0.3687 | +0.0000 | [+0.0000, +0.0000] |
 | mhn | mhn b=1 a=1 | 0.3687 | +0.0000 | [+0.0000, +0.0000] |
 | mhn_onestep | mhn_onestep b=1 a=1 | 0.3687 | +0.0000 | [+0.0000, +0.0000] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=1 a=1 minus rocchio m=3 w=0.25: +0.0024 [-0.0014, +0.0062]
-Pearson correlation of per-query deltas against dense: n/a (one method equals dense)
+best Hopfield (mhn b=1 a=1) minus best Rocchio (dense): +0.0000 [+0.0000, +0.0000]
+best Hopfield minus best one-step (mhn_onestep b=1 a=1): +0.0000 [+0.0000, +0.0000]
+per-query delta correlation, best non-dense configurations (mhn b=256 a=0.8 vs rocchio m=3 w=0.25): 0.541
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0068, identical on 92.3% of queries, delta correlation 0.961
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
 | family | mean delta | std | fraction of halves with delta > 0 | most often chosen |
 |---|---|---|---|---|
-| rocchio | -0.0039 | 0.0026 | 0.06 | rocchio m=3 w=0.25 |
+| rocchio | -0.0018 | 0.0032 | 0.00 | dense |
 | mhn | -0.0015 | 0.0031 | 0.00 | mhn b=1 a=1 |
 | mhn_onestep | -0.0010 | 0.0024 | 0.00 | mhn_onestep b=1 a=1 |
 
@@ -188,15 +197,15 @@ Pearson correlation of per-query deltas against dense: n/a (one method equals de
 | 128 | 3.0 | 1.00 | 0.3081 | 1 | 0.3687 |
 | 256 | 2.7 | 1.00 | 0.3090 | 1 | 0.3687 |
 
-### Delta of mhn b=1 a=1 vs dense by number of relevant documents per query
+### Delta of mhn b=256 a=0.8 vs dense by number of relevant documents per query
 
 | relevant docs | queries | mean delta |
 |---|---|---|
-| 1 | 220 | +0.0000 |
-| 2 | 184 | +0.0000 |
-| 3-5 | 188 | +0.0000 |
-| 6-10 | 50 | +0.0000 |
-| >10 | 6 | +0.0000 |
+| 1 | 220 | -0.0110 |
+| 2 | 184 | -0.0007 |
+| 3-5 | 188 | -0.0012 |
+| 6-10 | 50 | +0.0023 |
+| >10 | 6 | +0.0979 |
 
 ## scidocs / sentence-transformers/all-MiniLM-L6-v2  (1000 queries, metric ndcg@10)
 
@@ -211,10 +220,12 @@ dense ndcg@10: 0.2164
 | mhn | mhn b=64 a=0.8 | 0.2223 | +0.0059 | [+0.0027, +0.0091] |
 | mhn_onestep | mhn_onestep b=64 a=0.6 | 0.2229 | +0.0065 | [+0.0025, +0.0104] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=64 a=0.8 minus rocchio m=1 w=0.25: +0.0017 [+0.0003, +0.0031]
-Pearson correlation of per-query deltas against dense: 0.905
+best Hopfield (mhn b=64 a=0.8) minus best Rocchio (rocchio m=1 w=0.25): +0.0017 [+0.0003, +0.0031]
+best Hopfield minus best one-step (mhn_onestep b=64 a=0.6): -0.0006 [-0.0034, +0.0020]
+per-query delta correlation, best non-dense configurations (mhn b=64 a=0.8 vs rocchio m=1 w=0.25): 0.905
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0072, identical on 88.6% of queries, delta correlation 0.931
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
@@ -260,10 +271,12 @@ dense ndcg@10: 0.4721
 | mhn | mhn b=128 a=0.6 | 0.4838 | +0.0116 | [-0.0086, +0.0338] |
 | mhn_onestep | mhn_onestep b=128 a=0.4 | 0.4799 | +0.0078 | [-0.0143, +0.0312] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=128 a=0.6 minus rocchio m=1 w=0.5: -0.0002 [-0.0113, +0.0122]
-Pearson correlation of per-query deltas against dense: 0.837
+best Hopfield (mhn b=128 a=0.6) minus best Rocchio (rocchio m=1 w=0.5): -0.0002 [-0.0113, +0.0122]
+best Hopfield minus best one-step (mhn_onestep b=128 a=0.4): +0.0038 [-0.0076, +0.0155]
+per-query delta correlation, best non-dense configurations (mhn b=128 a=0.6 vs rocchio m=1 w=0.5): 0.837
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0122, identical on 66.0% of queries, delta correlation 0.942
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
@@ -302,16 +315,18 @@ dense ndcg@10: 0.7404
 | mhn | mhn b=128 a=0.8 | 0.7485 | +0.0081 | [-0.0001, +0.0164] |
 | mhn_onestep | mhn_onestep b=128 a=0.6 | 0.7466 | +0.0062 | [-0.0036, +0.0164] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=128 a=0.8 minus rocchio m=1 w=0.25: +0.0037 [+0.0006, +0.0078]
-Pearson correlation of per-query deltas against dense: 0.897
+best Hopfield (mhn b=128 a=0.8) minus best Rocchio (rocchio m=1 w=0.25): +0.0037 [+0.0006, +0.0078]
+best Hopfield minus best one-step (mhn_onestep b=128 a=0.6): +0.0019 [-0.0034, +0.0083]
+per-query delta correlation, best non-dense configurations (mhn b=128 a=0.8 vs rocchio m=1 w=0.25): 0.897
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0146, identical on 91.3% of queries, delta correlation 0.875
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
 | family | mean delta | std | fraction of halves with delta > 0 | most often chosen |
 |---|---|---|---|---|
-| rocchio | -0.0011 | 0.0083 | 0.52 | rocchio m=1 w=0.25 |
+| rocchio | -0.0014 | 0.0081 | 0.48 | rocchio m=1 w=0.25 |
 | mhn | +0.0050 | 0.0059 | 0.76 | mhn b=128 a=0.8 |
 | mhn_onestep | -0.0000 | 0.0097 | 0.66 | mhn_onestep b=256 a=0.8 |
 
@@ -352,10 +367,12 @@ dense ndcg@10: 0.3737
 | mhn | mhn b=256 a=0.6 | 0.3828 | +0.0091 | [+0.0007, +0.0181] |
 | mhn_onestep | mhn_onestep b=256 a=0.6 | 0.3827 | +0.0090 | [+0.0011, +0.0168] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=256 a=0.6 minus rocchio m=3 w=0.5: -0.0005 [-0.0084, +0.0081]
-Pearson correlation of per-query deltas against dense: 0.477
+best Hopfield (mhn b=256 a=0.6) minus best Rocchio (rocchio m=3 w=0.5): -0.0005 [-0.0084, +0.0081]
+best Hopfield minus best one-step (mhn_onestep b=256 a=0.6): +0.0001 [-0.0034, +0.0042]
+per-query delta correlation, best non-dense configurations (mhn b=256 a=0.6 vs rocchio m=3 w=0.5): 0.477
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0139, identical on 77.4% of queries, delta correlation 0.889
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
@@ -404,10 +421,12 @@ dense ndcg@10: 0.6392
 | mhn | mhn b=128 a=0 | 0.7028 | +0.0636 | [+0.0516, +0.0754] |
 | mhn_onestep | mhn_onestep b=64 a=0.2 | 0.7030 | +0.0638 | [+0.0526, +0.0744] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=128 a=0 minus rocchio m=1 w=2: +0.0050 [-0.0007, +0.0112]
-Pearson correlation of per-query deltas against dense: 0.869
+best Hopfield (mhn b=128 a=0) minus best Rocchio (rocchio m=1 w=2): +0.0050 [-0.0007, +0.0112]
+best Hopfield minus best one-step (mhn_onestep b=64 a=0.2): -0.0003 [-0.0046, +0.0045]
+per-query delta correlation, best non-dense configurations (mhn b=128 a=0 vs rocchio m=1 w=2): 0.869
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0008, identical on 99.5% of queries, delta correlation 0.996
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
@@ -446,16 +465,18 @@ dense ndcg@10: 0.4062
 | mhn | mhn b=256 a=0.8 | 0.4076 | +0.0014 | [-0.0046, +0.0074] |
 | mhn_onestep | mhn_onestep b=128 a=0.8 | 0.4063 | +0.0001 | [-0.0053, +0.0050] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=256 a=0.8 minus rocchio m=3 w=0.25: -0.0021 [-0.0080, +0.0030]
-Pearson correlation of per-query deltas against dense: 0.478
+best Hopfield (mhn b=256 a=0.8) minus best Rocchio (rocchio m=3 w=0.25): -0.0021 [-0.0080, +0.0030]
+best Hopfield minus best one-step (mhn_onestep b=128 a=0.8): +0.0013 [-0.0018, +0.0047]
+per-query delta correlation, best non-dense configurations (mhn b=256 a=0.8 vs rocchio m=3 w=0.25): 0.478
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0161, identical on 84.3% of queries, delta correlation 0.915
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
 | family | mean delta | std | fraction of halves with delta > 0 | most often chosen |
 |---|---|---|---|---|
-| rocchio | +0.0017 | 0.0027 | 0.74 | rocchio m=5 w=0.5 |
+| rocchio | +0.0016 | 0.0026 | 0.72 | rocchio m=3 w=0.25 |
 | mhn | -0.0006 | 0.0022 | 0.36 | mhn b=256 a=0.8 |
 | mhn_onestep | -0.0022 | 0.0030 | 0.02 | mhn_onestep b=1 a=1 |
 
@@ -498,10 +519,12 @@ dense ndcg@10: 0.2172
 | mhn | mhn b=128 a=0.8 | 0.2214 | +0.0042 | [+0.0009, +0.0074] |
 | mhn_onestep | mhn_onestep b=128 a=0.6 | 0.2225 | +0.0053 | [+0.0014, +0.0092] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=128 a=0.8 minus rocchio m=3 w=1: -0.0016 [-0.0058, +0.0025]
-Pearson correlation of per-query deltas against dense: 0.411
+best Hopfield (mhn b=128 a=0.8) minus best Rocchio (rocchio m=3 w=1): -0.0016 [-0.0058, +0.0025]
+best Hopfield minus best one-step (mhn_onestep b=128 a=0.6): -0.0011 [-0.0037, +0.0016]
+per-query delta correlation, best non-dense configurations (mhn b=128 a=0.8 vs rocchio m=3 w=1): 0.411
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0124, identical on 80.4% of queries, delta correlation 0.897
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
@@ -547,10 +570,12 @@ dense ndcg@10: 0.7807
 | mhn | mhn b=64 a=0.8 | 0.8186 | +0.0379 | [+0.0115, +0.0659] |
 | mhn_onestep | mhn_onestep b=64 a=0.4 | 0.8190 | +0.0383 | [+0.0045, +0.0734] |
 
-### Hopfield vs Rocchio on the same queries
+### Hopfield against Rocchio and against one step, same queries
 
-mhn b=64 a=0.8 minus rocchio m=10 w=2: +0.0001 [-0.0187, +0.0197]
-Pearson correlation of per-query deltas against dense: 0.740
+best Hopfield (mhn b=64 a=0.8) minus best Rocchio (rocchio m=10 w=2): +0.0001 [-0.0187, +0.0197]
+best Hopfield minus best one-step (mhn_onestep b=64 a=0.4): -0.0004 [-0.0259, +0.0231]
+per-query delta correlation, best non-dense configurations (mhn b=64 a=0.8 vs rocchio m=10 w=2): 0.740
+matched configurations (mhn_onestep b=256 a=0.5 vs rocchio m=1 w=1): mean |difference| 0.0263, identical on 50.0% of queries, delta correlation 0.927
 
 ### Split-half selection (50 random halves): choose config on half A, score delta vs dense on half B
 
@@ -575,56 +600,3 @@ Pearson correlation of per-query deltas against dense: 0.740
 | 64 | 25.1 | 0.28 | 0.3517 | 0.8 | 0.8186 |
 | 128 | 6.8 | 1.00 | 0.7070 | 0.8 | 0.8029 |
 | 256 | 6.7 | 0.92 | 0.7118 | 0.8 | 0.8074 |
-
-# Abstention: bootstrap CIs of AUROC(signal) - AUROC(max cosine), cross-dataset, pooled OOD
-
-| model | target | signal | beta | AUROC max cosine | AUROC signal | difference | 95% CI |
-|---|---|---|---|---|---|---|---|
-| bge-base-en-v1.5 | arguana | neg_energy_query | 24 | 1.000 | 1.000 | +0.000 | [+0.000, +0.000] |
-| bge-base-en-v1.5 | arguana | neg_energy_state | 64 | 1.000 | 0.539 | -0.461 | [-0.488, -0.434] |
-| bge-base-en-v1.5 | arguana | neg_drift | 32 | 1.000 | 1.000 | +0.000 | [+0.000, +0.000] |
-| bge-base-en-v1.5 | arguana | neg_entropy | 32 | 1.000 | 0.995 | -0.005 | [-0.011, -0.002] |
-| bge-base-en-v1.5 | fiqa | neg_energy_query | 128 | 0.929 | 0.930 | +0.001 | [+0.000, +0.002] |
-| bge-base-en-v1.5 | fiqa | neg_energy_state | 64 | 0.929 | 0.628 | -0.301 | [-0.331, -0.271] |
-| bge-base-en-v1.5 | fiqa | neg_drift | 256 | 0.929 | 0.929 | +0.000 | [-0.000, +0.000] |
-| bge-base-en-v1.5 | fiqa | neg_entropy | 12 | 0.929 | 0.849 | -0.080 | [-0.104, -0.058] |
-| bge-base-en-v1.5 | nfcorpus | neg_energy_query | 128 | 0.875 | 0.876 | +0.001 | [-0.000, +0.003] |
-| bge-base-en-v1.5 | nfcorpus | neg_energy_state | 64 | 0.875 | 0.739 | -0.136 | [-0.173, -0.102] |
-| bge-base-en-v1.5 | nfcorpus | neg_drift | 256 | 0.875 | 0.875 | -0.000 | [-0.001, +0.000] |
-| bge-base-en-v1.5 | nfcorpus | neg_entropy | 64 | 0.875 | 0.672 | -0.203 | [-0.237, -0.171] |
-| bge-base-en-v1.5 | scidocs | neg_energy_query | 32 | 0.985 | 0.992 | +0.007 | [+0.004, +0.011] |
-| bge-base-en-v1.5 | scidocs | neg_energy_state | 64 | 0.985 | 0.745 | -0.240 | [-0.262, -0.217] |
-| bge-base-en-v1.5 | scidocs | neg_drift | 256 | 0.985 | 0.985 | -0.000 | [-0.000, +0.000] |
-| bge-base-en-v1.5 | scidocs | neg_entropy | 16 | 0.985 | 0.719 | -0.266 | [-0.298, -0.235] |
-| bge-base-en-v1.5 | scifact | neg_energy_query | 64 | 0.945 | 0.946 | +0.001 | [-0.002, +0.003] |
-| bge-base-en-v1.5 | scifact | neg_energy_state | 128 | 0.945 | 0.515 | -0.430 | [-0.468, -0.396] |
-| bge-base-en-v1.5 | scifact | neg_drift | 256 | 0.945 | 0.945 | +0.000 | [+0.000, +0.000] |
-| bge-base-en-v1.5 | scifact | neg_entropy | 32 | 0.945 | 0.647 | -0.298 | [-0.339, -0.257] |
-| bge-base-en-v1.5 | trec-covid | neg_energy_query | 24 | 0.975 | 0.996 | +0.021 | [+0.010, +0.036] |
-| bge-base-en-v1.5 | trec-covid | neg_energy_state | 128 | 0.975 | 0.776 | -0.200 | [-0.282, -0.123] |
-| bge-base-en-v1.5 | trec-covid | neg_drift | 24 | 0.975 | 0.997 | +0.022 | [+0.010, +0.039] |
-| bge-base-en-v1.5 | trec-covid | neg_entropy | 12 | 0.975 | 0.853 | -0.123 | [-0.193, -0.059] |
-| all-MiniLM-L6-v2 | arguana | neg_energy_query | 32 | 1.000 | 1.000 | +0.000 | [+0.000, +0.000] |
-| all-MiniLM-L6-v2 | arguana | neg_energy_state | 64 | 1.000 | 0.650 | -0.350 | [-0.377, -0.323] |
-| all-MiniLM-L6-v2 | arguana | neg_drift | 64 | 1.000 | 1.000 | +0.000 | [+0.000, +0.000] |
-| all-MiniLM-L6-v2 | arguana | neg_entropy | 16 | 1.000 | 0.891 | -0.109 | [-0.128, -0.092] |
-| all-MiniLM-L6-v2 | fiqa | neg_energy_query | 24 | 0.952 | 0.964 | +0.012 | [+0.007, +0.016] |
-| all-MiniLM-L6-v2 | fiqa | neg_energy_state | 8 | 0.952 | 0.819 | -0.133 | [-0.158, -0.109] |
-| all-MiniLM-L6-v2 | fiqa | neg_drift | 256 | 0.952 | 0.952 | +0.000 | [+0.000, +0.000] |
-| all-MiniLM-L6-v2 | fiqa | neg_entropy | 8 | 0.952 | 0.819 | -0.133 | [-0.158, -0.109] |
-| all-MiniLM-L6-v2 | nfcorpus | neg_energy_query | 64 | 0.850 | 0.851 | +0.002 | [-0.000, +0.003] |
-| all-MiniLM-L6-v2 | nfcorpus | neg_energy_state | 4 | 0.850 | 0.536 | -0.314 | [-0.347, -0.281] |
-| all-MiniLM-L6-v2 | nfcorpus | neg_drift | 64 | 0.850 | 0.850 | +0.001 | [+0.000, +0.001] |
-| all-MiniLM-L6-v2 | nfcorpus | neg_entropy | 24 | 0.850 | 0.718 | -0.132 | [-0.159, -0.107] |
-| all-MiniLM-L6-v2 | scidocs | neg_energy_query | 16 | 0.956 | 0.989 | +0.032 | [+0.026, +0.040] |
-| all-MiniLM-L6-v2 | scidocs | neg_energy_state | 32 | 0.956 | 0.814 | -0.143 | [-0.162, -0.124] |
-| all-MiniLM-L6-v2 | scidocs | neg_drift | 256 | 0.956 | 0.956 | +0.000 | [+0.000, +0.000] |
-| all-MiniLM-L6-v2 | scidocs | neg_entropy | 16 | 0.956 | 0.649 | -0.307 | [-0.336, -0.281] |
-| all-MiniLM-L6-v2 | scifact | neg_energy_query | 16 | 0.962 | 0.975 | +0.013 | [+0.004, +0.021] |
-| all-MiniLM-L6-v2 | scifact | neg_energy_state | 32 | 0.962 | 0.563 | -0.399 | [-0.429, -0.369] |
-| all-MiniLM-L6-v2 | scifact | neg_drift | 64 | 0.962 | 0.962 | +0.000 | [-0.000, +0.000] |
-| all-MiniLM-L6-v2 | scifact | neg_entropy | 16 | 0.962 | 0.623 | -0.339 | [-0.380, -0.297] |
-| all-MiniLM-L6-v2 | trec-covid | neg_energy_query | 16 | 0.995 | 1.000 | +0.005 | [+0.002, +0.007] |
-| all-MiniLM-L6-v2 | trec-covid | neg_energy_state | 64 | 0.995 | 0.887 | -0.107 | [-0.154, -0.069] |
-| all-MiniLM-L6-v2 | trec-covid | neg_drift | 12 | 0.995 | 0.999 | +0.004 | [+0.002, +0.007] |
-| all-MiniLM-L6-v2 | trec-covid | neg_entropy | 4 | 0.995 | 0.626 | -0.369 | [-0.429, -0.312] |

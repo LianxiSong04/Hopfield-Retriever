@@ -1,39 +1,40 @@
 scifact: 5183 docs, 300 queries, 0 identical-id docs removed
-  repeat 0: removed 3.0% of corpus, 119 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.742 -E(q)=0.730 -E(s*)=0.494 -drift=0.739
-  repeat 1: removed 2.9% of corpus, 125 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.707 -E(q)=0.686 -E(s*)=0.523 -drift=0.709
-  repeat 2: removed 2.9% of corpus, 128 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.726 -E(q)=0.713 -E(s*)=0.559 -drift=0.724
-  repeat 3: removed 3.0% of corpus, 128 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.694 -E(q)=0.665 -E(s*)=0.573 -drift=0.701
-  repeat 4: removed 3.0% of corpus, 124 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.671 -E(q)=0.652 -E(s*)=0.497 -drift=0.671
+  repeat 0: removed 3.0% of corpus, 119 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.742 -E(q)=0.743 -E(s*)=0.531 -drift=0.742
+  repeat 1: removed 2.9% of corpus, 125 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.707 -E(q)=0.706 -E(s*)=0.523 -drift=0.709
+  repeat 2: removed 2.9% of corpus, 128 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.726 -E(q)=0.725 -E(s*)=0.559 -drift=0.726
+  repeat 3: removed 3.0% of corpus, 128 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.694 -E(q)=0.692 -E(s*)=0.573 -drift=0.701
+  repeat 4: removed 3.0% of corpus, 124 answerable vs 150 unanswerable | best-beta AUROC max_sim=0.671 -E(q)=0.670 -E(s*)=0.497 -drift=0.671
 arguana: 8674 docs, 600 queries, 556 identical-id docs removed
-  repeat 0: removed 9.8% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.623 -E(q)=0.609 -E(s*)=0.521 -drift=0.623
-  repeat 1: removed 9.9% of corpus, 298 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.665 -E(q)=0.656 -E(s*)=0.530 -drift=0.664
-  repeat 2: removed 9.8% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.649 -E(q)=0.630 -E(s*)=0.515 -drift=0.651
-  repeat 3: removed 9.9% of corpus, 298 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.607 -E(q)=0.587 -E(s*)=0.520 -drift=0.611
-  repeat 4: removed 9.8% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.634 -E(q)=0.618 -E(s*)=0.520 -drift=0.633
+  repeat 0: removed 9.8% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.623 -E(q)=0.622 -E(s*)=0.534 -drift=0.623
+  repeat 1: removed 9.9% of corpus, 298 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.665 -E(q)=0.665 -E(s*)=0.535 -drift=0.665
+  repeat 2: removed 9.8% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.649 -E(q)=0.648 -E(s*)=0.527 -drift=0.651
+  repeat 3: removed 9.9% of corpus, 298 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.607 -E(q)=0.605 -E(s*)=0.534 -drift=0.611
+  repeat 4: removed 9.8% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.634 -E(q)=0.634 -E(s*)=0.520 -drift=0.634
 fiqa: 57638 docs, 600 queries, 51 identical-id docs removed
-  repeat 0: removed 1.4% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.571 -E(q)=0.548 -E(s*)=0.520 -drift=0.602
-  repeat 1: removed 1.4% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.596 -E(q)=0.562 -E(s*)=0.532 -drift=0.611
-  repeat 2: removed 1.5% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.622 -E(q)=0.583 -E(s*)=0.513 -drift=0.641
-  repeat 3: removed 1.4% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.600 -E(q)=0.577 -E(s*)=0.512 -drift=0.640
-  repeat 4: removed 1.5% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.627 -E(q)=0.594 -E(s*)=0.526 -drift=0.668
+  repeat 0: removed 1.4% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.571 -E(q)=0.570 -E(s*)=0.520 -drift=0.602
+  repeat 1: removed 1.4% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.596 -E(q)=0.594 -E(s*)=0.532 -drift=0.611
+  repeat 2: removed 1.5% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.622 -E(q)=0.621 -E(s*)=0.513 -drift=0.641
+  repeat 3: removed 1.4% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.600 -E(q)=0.600 -E(s*)=0.517 -drift=0.640
+  repeat 4: removed 1.5% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.627 -E(q)=0.626 -E(s*)=0.526 -drift=0.668
 scidocs: 25657 docs, 600 queries, 0 identical-id docs removed
-  repeat 0: removed 5.3% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.524 -E(q)=0.514 -E(s*)=0.519 -drift=0.538
-  repeat 1: removed 5.2% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.524 -E(q)=0.523 -E(s*)=0.510 -drift=0.525
-  repeat 2: removed 5.2% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.542 -E(q)=0.530 -E(s*)=0.526 -drift=0.549
-  repeat 3: removed 5.3% of corpus, 298 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.539 -E(q)=0.524 -E(s*)=0.547 -drift=0.548
+  repeat 0: removed 5.3% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.524 -E(q)=0.524 -E(s*)=0.519 -drift=0.538
+  repeat 1: removed 5.2% of corpus, 299 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.524 -E(q)=0.524 -E(s*)=0.510 -drift=0.525
+  repeat 2: removed 5.2% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.542 -E(q)=0.541 -E(s*)=0.526 -drift=0.549
+  repeat 3: removed 5.3% of corpus, 298 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.539 -E(q)=0.539 -E(s*)=0.547 -drift=0.548
   repeat 4: removed 5.3% of corpus, 300 answerable vs 300 unanswerable | best-beta AUROC max_sim=0.502 -E(q)=0.510 -E(s*)=0.531 -drift=0.516
 trec-covid: 171332 docs, 50 queries, 0 identical-id docs removed
-  repeat 0: removed 5.8% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.675 -E(q)=0.659 -E(s*)=0.678 -drift=0.640
-  repeat 1: removed 6.8% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.722 -E(q)=0.547 -E(s*)=0.545 -drift=0.712
-  repeat 2: removed 5.5% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.731 -E(q)=0.642 -E(s*)=0.633 -drift=0.603
-  repeat 3: removed 6.3% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.763 -E(q)=0.688 -E(s*)=0.700 -drift=0.710
-  repeat 4: removed 5.7% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.762 -E(q)=0.723 -E(s*)=0.651 -drift=0.667
+  repeat 0: removed 5.8% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.675 -E(q)=0.691 -E(s*)=0.742 -drift=0.677
+  repeat 1: removed 6.8% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.722 -E(q)=0.718 -E(s*)=0.666 -drift=0.738
+  repeat 2: removed 5.5% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.731 -E(q)=0.728 -E(s*)=0.691 -drift=0.730
+  repeat 3: removed 6.3% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.763 -E(q)=0.757 -E(s*)=0.736 -drift=0.760
+  repeat 4: removed 5.7% of corpus, 25 answerable vs 25 unanswerable | best-beta AUROC max_sim=0.762 -E(q)=0.778 -E(s*)=0.794 -drift=0.758
 
 === Within-domain unanswerable AUROC, mean over repeats at the best beta per signal [BAAI/bge-base-en-v1.5] ===
-signal           max_sim_query       max_sim_state           neg_drift    neg_energy_query    neg_energy_state         neg_entropy      neg_iterations
-dataset                                                                                                                                               
-arguana     0.635¡À0.023 (b=24)  0.586¡À0.011 (b=32)  0.637¡À0.021 (b=64)  0.620¡À0.026 (b=64)   0.507¡À0.010 (b=8)  0.574¡À0.020 (b=32)  0.593¡À0.028 (b=64)
-fiqa        0.603¡À0.022 (b=24)  0.600¡À0.031 (b=64)  0.633¡À0.027 (b=64)  0.573¡À0.018 (b=64)  0.512¡À0.021 (b=24)  0.622¡À0.019 (b=64)  0.635¡À0.020 (b=64)
-scidocs      0.526¡À0.016 (b=4)  0.508¡À0.021 (b=32)  0.532¡À0.020 (b=64)  0.520¡À0.008 (b=64)  0.512¡À0.014 (b=16)  0.514¡À0.041 (b=32)  0.519¡À0.036 (b=64)
-scifact      0.708¡À0.028 (b=8)  0.557¡À0.019 (b=32)  0.709¡À0.026 (b=64)  0.689¡À0.033 (b=64)  0.516¡À0.036 (b=16)  0.559¡À0.018 (b=32)  0.691¡À0.018 (b=64)
-trec-covid  0.731¡À0.036 (b=16)  0.640¡À0.055 (b=64)  0.667¡À0.047 (b=64)  0.652¡À0.066 (b=64)  0.639¡À0.064 (b=64)  0.685¡À0.060 (b=64)  0.640¡À0.064 (b=64)
+signal            max_sim_query       max_sim_state            neg_drift     neg_energy_query     neg_energy_state         neg_entropy      neg_iterations
+dataset                                                                                                                                                   
+arguana     0.635¡À0.023 (b=256)  0.586¡À0.011 (b=32)   0.637¡À0.021 (b=64)  0.635¡À0.023 (b=256)  0.528¡À0.007 (b=256)  0.574¡À0.020 (b=32)  0.593¡À0.028 (b=64)
+fiqa         0.603¡À0.022 (b=24)  0.600¡À0.031 (b=64)   0.633¡À0.027 (b=64)  0.602¡À0.022 (b=256)   0.512¡À0.021 (b=24)  0.622¡À0.019 (b=64)  0.635¡À0.020 (b=64)
+nfcorpus      0.598¡À0.044 (b=1)  0.589¡À0.043 (b=64)   0.614¡À0.039 (b=64)   0.587¡À0.047 (b=64)    0.517¡À0.045 (b=4)  0.593¡À0.022 (b=64)  0.595¡À0.024 (b=64)
+scidocs       0.526¡À0.016 (b=8)  0.508¡À0.021 (b=32)   0.532¡À0.020 (b=64)  0.526¡À0.015 (b=256)   0.512¡À0.014 (b=16)  0.514¡À0.041 (b=32)  0.519¡À0.036 (b=64)
+scifact      0.708¡À0.028 (b=16)  0.557¡À0.019 (b=32)   0.709¡À0.026 (b=64)  0.707¡À0.029 (b=256)   0.516¡À0.036 (b=16)  0.559¡À0.018 (b=32)  0.691¡À0.018 (b=64)
+trec-covid   0.731¡À0.036 (b=16)  0.640¡À0.055 (b=64)  0.729¡À0.034 (b=256)  0.729¡À0.034 (b=256)  0.726¡À0.050 (b=128)  0.685¡À0.060 (b=64)  0.640¡À0.064 (b=64)

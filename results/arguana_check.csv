@@ -1,0 +1,5 @@
+model,config,group,queries,nearest_is_own,mean_cos_to_own_copy,mean_delta_ndcg,share_of_total_gain
+sentence-transformers/all-MiniLM-L6-v2,mhn b=256 a=0,copy has title,1298,0.9869029275808937,0.9291927756164768,0.09733419184752401,0.9570444967142647
+sentence-transformers/all-MiniLM-L6-v2,mhn b=256 a=0,no corpus copy,108,0.0,,0.05250528809995414,0.042955503285735254
+BAAI/bge-base-en-v1.5,mhn b=128 a=0,copy has title,1298,0.99768875192604,0.9515162062571486,0.06724899695654674,0.9768296436141048
+BAAI/bge-base-en-v1.5,mhn b=128 a=0,no corpus copy,108,0.0,,0.019171258857958354,0.02317035638589498
