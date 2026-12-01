@@ -1,4 +1,4 @@
-# Hopfield-RAG: what does a Modern Hopfield Network buy you as a retriever?
+# Hopfield-Retriever: what does a Modern Hopfield Network buy you as a retriever?
 
 Retrieval where the vector index is replaced by a **Modern Hopfield Network** (Ramsauer et
 al., 2021): the query is iterated to a fixed point of the Hopfield update over the stored
