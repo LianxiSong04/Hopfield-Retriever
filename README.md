@@ -132,3 +132,7 @@ command-line tool for trying the retriever on your own documents.
 
 This is the retrieval half of the project *Associative Long-Term Memory in LLMs via Modern
 Hopfield Networks and Representation Engineering* (Henson Li, Lianxi Song).
+
+## AI use
+
+AI assistance was used for coding in this project.
